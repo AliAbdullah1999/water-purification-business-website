@@ -1,0 +1,26 @@
+PHOTO CREDITS - stock photos currently used on the site
+=======================================================
+
+hero.jpg    "Hands pour water from a bottle into a glass" by Nenad Stojkovic
+            Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+            Source:  https://commons.wikimedia.org/wiki/File:Hands_pour_water_from_a_bottle_into_a_glass.jpg
+
+about.jpg   "Person pours water from a bottle into a glass in a kitchen" by Shixart1985
+            Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+            Source:  https://commons.wikimedia.org/wiki/File:Person_pours_water_from_a_bottle_into_a_glass_in_a_kitchen.jpg
+
+banner.jpg  "Blue water ripples" by Jonas Verstuyft
+            Licence: CC0 (public domain, no credit required)
+            Source:  https://commons.wikimedia.org/wiki/File:Blue_water_ripples_(Unsplash).jpg
+
+band.jpg    "Water droplets on blue glass surface" by Photos-public-domain.com
+            Licence: public domain (no credit required)
+            Source:  https://commons.wikimedia.org/wiki/File:Water_droplets_on_blue_glass_surface.jpg
+
+IMPORTANT
+- hero.jpg and about.jpg may be used commercially, but ONLY with the credit shown.
+  The credit is on the Privacy Policy page ("Photo credits", in content.js -> privacy).
+  Keep it there for as long as either photo is on the site.
+- These are generic stock photos, not pictures of Al-Shaoor Water Supply's own bottles
+  or premises. Replace them with your own photos when you can, then remove the
+  "Photo credits" block from content.js.

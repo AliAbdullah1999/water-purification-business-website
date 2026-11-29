@@ -1,0 +1,649 @@
+/* =====================================================================
+   Al-Shaoor Water Supply — SITE BEHAVIOUR (shared by every page)
+   ---------------------------------------------------------------------
+   You normally do NOT need to edit this file.
+     - Contact details  -> assets/js/config.js
+     - Text (EN + Urdu) -> assets/js/content.js
+
+   What this file does:
+     1. Adds the shared header, footer and floating WhatsApp button to
+        every page (so the menu only has to be changed in ONE place: the
+        PAGES list just below)
+     2. Language switching (EN <-> Urdu) including RTL layout
+     3. Builds WhatsApp order links
+     4. Fills each page's lists (products, FAQ, reviews...) from content.js
+     5. Delivery-area checker, contact form, mobile menu
+     6. Adds structured data for search engines
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  var C = window.SITE_CONFIG;
+  var D = window.SITE_CONTENT;
+  var LANGS = ["en", "ur"];
+  var lang = "en";
+  var PAGE = document.body.getAttribute("data-page") || "home";
+
+  /* ---------- THE SITE'S PAGES ----------
+     id    = matches <body data-page="..."> in that page's HTML file
+     file  = the page's file name
+     label = text key in content.js
+     nav   = true shows it in the top menu (every page is listed in the footer) */
+  var PAGES = [
+    { id: "home",     file: "index.html",    label: "nav.home",     nav: true },
+    { id: "about",    file: "about.html",    label: "nav.about",    nav: true },
+    { id: "products", file: "products.html", label: "nav.products", nav: true },
+    { id: "quality",  file: "quality.html",  label: "nav.quality",  nav: false },
+    { id: "delivery", file: "delivery.html", label: "nav.delivery", nav: false },
+    { id: "business", file: "business.html", label: "nav.business", nav: false },
+    { id: "clients",  file: "clients.html",  label: "nav.clients",  nav: false },
+    { id: "faq",      file: "faq.html",      label: "nav.faq",      nav: false },
+    { id: "contact",  file: "contact.html",  label: "nav.contact",  nav: true },
+    { id: "privacy",  file: "privacy.html",  label: "nav.privacy",  nav: false }
+  ];
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  /* ---------- helpers ---------- */
+
+  // Look up a UI string in the current language (falls back to English).
+  function s(key) {
+    var v = D.strings[lang][key];
+    return v !== undefined ? v : (D.strings.en[key] !== undefined ? D.strings.en[key] : key);
+  }
+
+  // Replace {placeholders} in a string.
+  function fill(str, vars) {
+    return str.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] !== undefined ? vars[k] : m; });
+  }
+
+  // Escape text before putting it inside HTML.
+  function esc(str) {
+    return String(str).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+
+  // WhatsApp deep link with a pre-filled message.
+  function waLink(message) {
+    return "https://wa.me/" + C.whatsappNumber + "?text=" + encodeURIComponent(message);
+  }
+
+  function icon(name) {
+    return '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"></use></svg>';
+  }
+  var WA_ICON = icon("whatsapp");
+
+  // A WhatsApp button. `msg` is the message type (see "wa.*" in content.js).
+  function waButton(labelKey, msg, extraClass) {
+    return '<a class="btn btn-wa ' + (extraClass || "") + '" data-wa="' + (msg || "general") +
+      '" target="_blank" rel="noopener" href="contact.html">' + WA_ICON +
+      '<span data-i18n="' + labelKey + '"></span></a>';
+  }
+
+  /* ---------- shared layout: icons, header, footer, bands ---------- */
+
+  var SPRITE =
+    '<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">' +
+    // water gradient used by the bottle drawings
+    '<defs><linearGradient id="g-water" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#F0F9FF"/><stop offset=".55" stop-color="#BAE6FD"/><stop offset="1" stop-color="#7DD3FC"/>' +
+    '</linearGradient></defs>' +
+    '<symbol id="i-user" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.500 20c1-3.500 4-5 7.500-5s6.500 1.500 7.500 5"/></symbol>' +
+    '<symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path fill="currentColor" d="M9.2 7.6c-.3 0-.8.1-1.1.6-.4.6-.9 1.6-.3 3 .7 1.6 2.3 3.7 5 4.8 1.6.6 2.5.3 3.1-.2.5-.4.7-1.1.6-1.4l-1.9-1-.9.9c-1.2-.5-2.3-1.6-2.9-2.8l.8-.9-.9-2.6c-.2-.4-.9-.4-1.5-.4z"/></symbol>' +
+    '<symbol id="i-drop" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5c4.7 6 6.8 9.4 6.8 12.3a6.8 6.8 0 0 1-13.6 0C5.2 11.900 7.3 8.5 12 2.5z"/></symbol>' +
+    '<symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v5.5c0 4.3-2.9 7.7-7 9.5-4.1-1.800-7-5.200-7-9.500V6l7-3zM8.800 12l2.300 2.300 4.200-4.400"/></symbol>' +
+    '<symbol id="i-truck" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 6h11v10H2zM13 9h4.500L21 12.500V16h-8zM6.500 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></symbol>' +
+    '<symbol id="i-box" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.200v9.600L12 21l-8-4.200V7.200L12 3zM4 7.200l8 4.300 8-4.300M12 11.500V21"/></symbol>' +
+    '<symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v11H10l-5 4v-4H4zM8 9.500h8M8 12.500h5"/></symbol>' +
+    '<symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21c4.500-4.800 7-8.300 7-11.500a7 7 0 0 0-14 0C5 12.700 7.500 16.200 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></symbol>' +
+    '<symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l1.500 4.500-2.200 1.400a11 11 0 0 0 5.800 5.800l1.400-2.200L20 15v4a1.500 1.500 0 0 1-1.600 1.500C10.500 20 4 13.500 3.500 5.600A1.500 1.500 0 0 1 5 4z"/></symbol>' +
+    '<symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18v12H3zM3 7l9 6.500L21 7"/></symbol>' +
+    '<symbol id="i-clock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.500V12l3 2"/></symbol>' +
+    '<symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12.500l4.500 4.500L19 7.500"/></symbol>' +
+    "</svg>";
+
+  // LOGO: placeholder mark + brand name.
+  // When you have a logo file, replace the <svg ...>...</svg> part below with:
+  //   <img class="logo-mark" src="assets/img/logo.png" alt="">
+  function logo(extraClass) {
+    return '<a class="logo ' + (extraClass || "") + '" href="index.html" aria-label="Al-Shaoor Water Supply">' +
+      '<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c7 9 10 14 10 18a10 10 0 0 1-20 0c0-4 3-9 10-18z"/></svg>' +
+      '<span class="logo-text" dir="ltr"><strong>Al-Shaoor</strong><span>Water Supply</span></span></a>';
+  }
+
+  function pageLinks(onlyNav) {
+    return PAGES.filter(function (p) { return !onlyNav || p.nav; }).map(function (p) {
+      return '<a href="' + p.file + '"' + (p.id === PAGE ? ' aria-current="page"' : "") +
+        ' data-i18n="' + p.label + '"></a>';
+    });
+  }
+
+  function buildLayout() {
+    var header =
+      '<a class="skip-link" href="#main" data-i18n="a11y.skip"></a>' +
+      '<header class="site-header"><div class="container header-inner">' +
+        logo() +
+        '<nav id="site-nav" class="site-nav" aria-label="Main">' + pageLinks(true).join("") + "</nav>" +
+        '<div class="header-actions">' +
+          '<div class="lang-toggle" role="group" data-i18n-attr="aria-label:a11y.lang">' +
+            '<button type="button" data-lang="en" lang="en">EN</button>' +
+            '<button type="button" data-lang="ur" lang="ur" class="ur-text">اردو</button>' +
+          "</div>" +
+          waButton("cta.whatsapp", "general", "header-cta") +
+          '<button id="menu-toggle" class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" data-i18n-attr="aria-label:a11y.menu">' +
+            "<span></span><span></span><span></span></button>" +
+        "</div>" +
+      "</div></header>";
+
+    var footer =
+      '<footer class="site-footer"><div class="container footer-grid">' +
+        "<div>" + logo("logo-light") + '<p data-i18n="footer.about"></p></div>' +
+        '<nav aria-label="Footer"><h3 data-i18n="footer.pages"></h3><ul class="footer-links">' +
+          pageLinks(false).map(function (a) { return "<li>" + a + "</li>"; }).join("") +
+        "</ul></nav>" +
+        '<div><h3 data-i18n="contact.quick"></h3><ul>' +
+          '<li><a data-phone-link href="contact.html"><bdi dir="ltr" data-phone-text></bdi></a></li>' +
+          '<li><a data-email-link href="contact.html"><bdi dir="ltr" data-email-text></bdi></a></li>' +
+          "<li><span data-address></span></li>" +
+          "<li><span data-hours></span></li>" +
+        "</ul></div>" +
+      "</div>" +
+      '<div class="container footer-bottom"><p>&copy; ' + new Date().getFullYear() +
+        ' <span dir="ltr">Al-Shaoor Water Supply</span>. <span data-i18n="footer.rights"></span></p></div>' +
+      "</footer>" +
+      // Floating WhatsApp button: always visible, the easiest action on mobile
+      '<a class="wa-float" data-wa="general" target="_blank" rel="noopener" href="contact.html" data-i18n-attr="aria-label:cta.whatsapp">' +
+        WA_ICON + '<span data-i18n="cta.whatsapp"></span></a>' +
+      // Phones get a bottom bar instead: Call + WhatsApp, always within thumb reach
+      '<div class="mobile-bar">' +
+        '<a class="mb-call" data-phone-link href="contact.html">' + icon("phone") + '<span data-i18n="cta.call"></span></a>' +
+        '<a class="mb-wa" data-wa="general" target="_blank" rel="noopener" href="contact.html">' + WA_ICON + '<span data-i18n="cta.whatsapp"></span></a>' +
+      "</div>";
+
+    document.body.insertAdjacentHTML("afterbegin", SPRITE + header);
+    document.body.insertAdjacentHTML("beforeend", footer);
+
+    // Reusable bands: any page can include them with an empty tag.
+    //   <section data-band></section>       -> "Ready for fresh water?" call to action
+    //   <section data-area-band></section>  -> delivery-area checker
+    $$("[data-band]").forEach(function (el) {
+      el.className = "cta-band";
+      el.innerHTML = '<div class="container"><h2 data-i18n="band.title"></h2><p data-i18n="band.sub"></p>' +
+        '<div class="band-actions">' + waButton("cta.whatsapp", "general", "btn-lg") +
+        '<a class="btn btn-white btn-lg" href="contact.html" data-i18n="band.contact"></a></div></div>';
+    });
+    $$("[data-area-band]").forEach(function (el) {
+      el.className = "area-band";
+      el.setAttribute("aria-labelledby", "area-title");
+      el.innerHTML = '<div class="container area-inner"><h2 id="area-title" data-i18n="area.title"></h2>' +
+        '<div class="area-form"><label for="area-select" data-i18n="area.label"></label><select id="area-select"></select></div>' +
+        '<div id="area-result" class="area-result" role="status" hidden></div></div>';
+    });
+  }
+
+  /* ---------- bottle drawings (inline SVG, no image files needed) ---------- */
+
+  function bottleSVG(shape) {
+    var shapes = {
+      small:
+        '<rect class="b-cap" x="33" y="6" width="14" height="9" rx="2"/>' +
+        '<path class="b-body" d="M34 15h12v10c0 6 8 9 8 20v78a8 8 0 0 1-8 8H34a8 8 0 0 1-8-8V45c0-11 8-14 8-20z"/>' +
+        '<rect class="b-label" x="26" y="62" width="28" height="30"/>',
+      jug:
+        '<rect class="b-cap" x="30" y="8" width="20" height="10" rx="2"/>' +
+        '<path class="b-body" d="M31 18h18v8c0 7 13 9 13 24v72a9 9 0 0 1-9 9H27a9 9 0 0 1-9-9V50c0-15 13-17 13-24z"/>' +
+        '<rect class="b-label" x="18" y="68" width="44" height="30"/>',
+      can:
+        '<rect class="b-cap" x="31" y="6" width="18" height="10" rx="2"/>' +
+        '<path class="b-body" d="M32 16h16v9c0 8 20 10 20 28v70a9 9 0 0 1-9 9H21a9 9 0 0 1-9-9V53c0-18 20-20 20-28z"/>' +
+        '<path class="b-rib" d="M12 64h56M12 108h56"/>' +
+        '<rect class="b-label" x="12" y="71" width="56" height="30"/>'
+    };
+    var labelY = shape === "small" ? 77 : shape === "jug" ? 83 : 86;
+    var shineX = shape === "small" ? 30 : shape === "jug" ? 23 : 17;
+    return '<svg class="bottle" viewBox="0 0 80 140" aria-hidden="true" focusable="false">' +
+      (shapes[shape] || shapes.small) +
+      '<rect class="b-shine" x="' + shineX + '" y="50" width="3.500" height="14" rx="1.750"/>' +
+      '<rect class="b-shine" x="' + shineX + '" y="106" width="3.500" height="20" rx="1.750"/>' +
+      '<path class="b-drop" transform="translate(40 ' + labelY + ')" d="M0-9c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>' +
+      "</svg>";
+  }
+
+  /* ---------- renderers ----------
+     Each one fills an element if the current page has it, and does nothing otherwise. */
+
+  function orderLink(index, qty) {
+    return waLink(fill(s("wa.order"), { qty: qty, size: D.products[index].size[lang] }));
+  }
+
+  function renderProducts() {
+    var grid = $("#product-grid");
+    if (!grid) return;
+    grid.innerHTML = D.products.map(function (p, i) {
+      return '' +
+        '<article class="card product' + (p.featured ? " featured" : "") + '">' +
+          (p.featured ? '<span class="ribbon">' + esc(s("products.popular")) + "</span>" : "") +
+          '<div class="product-art" style="--scale:' + p.scale + '">' +
+            // a real photo if one is set for this product in content.js, otherwise the drawing
+            (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.size[lang]) + '" loading="lazy">' : bottleSVG(p.shape)) +
+          "</div>" +
+          "<h3>" + esc(p.size[lang]) + "</h3>" +
+          '<p class="product-desc">' + esc(p.desc[lang]) + "</p>" +
+          '<span class="badge-free">' + icon("truck") + esc(s("products.free")) + "</span>" +
+          '<div class="qty" role="group" aria-label="' + esc(s("products.qty")) + '">' +
+            '<button type="button" data-step="-1" aria-label="' + esc(s("products.less")) + '">&minus;</button>' +
+            '<output data-qty aria-live="polite">1</output>' +
+            '<button type="button" data-step="1" aria-label="' + esc(s("products.more")) + '">+</button>' +
+          "</div>" +
+          '<a class="btn btn-wa btn-block" data-order="' + i + '" target="_blank" rel="noopener" href="' +
+            esc(orderLink(i, 1)) + '">' + WA_ICON + "<span>" + esc(s("products.order")) + "</span></a>" +
+        "</article>";
+    }).join("");
+  }
+
+  // Icon + title + text cards: "Why choose us", values, business segments.
+  function renderIconCards(selector, list) {
+    var el = $(selector);
+    if (!el) return;
+    el.innerHTML = list.map(function (w) {
+      return '<li class="why-item"><span class="why-icon">' + icon(esc(w.icon)) + "</span>" +
+        "<div><h3>" + esc(w.title[lang]) + "</h3><p>" + esc(w.text[lang]) + "</p></div></li>";
+    }).join("");
+  }
+
+  // Numbered steps: "How to order", purification process.
+  function renderSteps(selector, list) {
+    var el = $(selector);
+    if (!el) return;
+    el.innerHTML = list.map(function (st, i) {
+      return '<li class="step"><span class="step-num" aria-hidden="true">' + (i + 1) + "</span>" +
+        "<div><h3>" + esc(st.title[lang]) + "</h3><p>" + esc(st.text[lang]) + "</p></div></li>";
+    }).join("");
+  }
+
+  // Home page strip under the hero: four short promises taken from the "why" list.
+  function renderTrustStrip() {
+    var el = $("#trust-strip");
+    if (!el) return;
+    el.innerHTML = D.why.slice(2, 6).map(function (w) {
+      return '<li><span class="why-icon">' + icon(esc(w.icon)) + "</span><span>" + esc(w.title[lang]) + "</span></li>";
+    }).join("");
+  }
+
+  function renderFaqs() {
+    // <details> gives an accessible accordion with no extra JavaScript.
+    // data-limit="4" on the container shows only the first 4 questions.
+    $$("[data-faqs]").forEach(function (el) {
+      var limit = Number(el.getAttribute("data-limit")) || D.faqs.length;
+      el.innerHTML = D.faqs.slice(0, limit).map(function (f, i) {
+        return '<details class="faq"' + (i === 0 ? " open" : "") + "><summary>" + esc(f.q[lang]) +
+          "</summary><p>" + esc(f.a[lang]) + "</p></details>";
+      }).join("");
+    });
+  }
+
+  function renderTestimonials() {
+    var el = $("#testimonial-grid");
+    if (!el) return;
+    el.innerHTML = D.testimonials.map(function (t) {
+      return '' +
+        '<figure class="card testimonial">' +
+          (t.sample ? '<span class="sample-tag">' + esc(s("clients.sample")) + "</span>" : "") +
+          '<div class="stars" aria-hidden="true">★★★★★</div>' +
+          "<blockquote>" + esc(t.quote[lang]) + "</blockquote>" +
+          '<figcaption><span class="avatar">' + icon("user") + "</span><div><strong>" + esc(t.name[lang]) +
+            "</strong><span>" + esc(t.role[lang]) + "</span></div></figcaption>" +
+        "</figure>";
+    }).join("");
+  }
+
+  function renderTips() {
+    var el = $("#tips-list");
+    if (!el) return;
+    el.innerHTML = D.tips.map(function (t) {
+      return "<li>" + icon("check") + "<span>" + esc(t[lang]) + "</span></li>";
+    }).join("");
+  }
+
+  function renderPrivacy() {
+    var el = $("#privacy-body");
+    if (!el) return;
+    el.innerHTML = D.privacy.map(function (sec) {
+      return "<h2>" + esc(sec.h[lang]) + "</h2><p>" + esc(sec.p[lang]) + "</p>";
+    }).join("");
+  }
+
+  /* ---------- real photos ----------
+     Photos are optional. Each one is switched on by putting its file name in
+     "images" (config.js). While a slot is empty the site shows its drawing. */
+
+  function applyPhotos() {
+    var I = C.images || {};
+
+    // Home hero: photo instead of the bottle drawing
+    var heroBottle = $("#hero-bottle");
+    if (heroBottle) {
+      if (I.hero) {
+        $(".hero-art").classList.add("has-photo");
+        heroBottle.innerHTML = '<img src="' + esc(I.hero) + '" alt="">';
+      } else {
+        heroBottle.innerHTML = bottleSVG("can");
+      }
+    }
+
+    // About page: photo above "Our story"
+    var about = $("#about-photo");
+    if (about && I.about) {
+      about.innerHTML = '<img src="' + esc(I.about) + '" alt="" loading="lazy">';
+      about.hidden = false;
+    }
+
+    // Blue bands (call to action + delivery checker): photo texture behind the colour
+    if (I.band) {
+      $$(".cta-band, .area-band").forEach(function (el) {
+        el.classList.add("has-photo");
+        el.style.setProperty("--band", 'url("' + I.band + '")');
+      });
+    }
+
+    // Inner pages: photo behind the blue banner
+    var banner = $(".page-hero");
+    if (banner && I.banner) {
+      banner.classList.add("has-photo");
+      banner.style.setProperty("--banner", 'url("' + I.banner + '")');
+    }
+  }
+
+  // About page photo gallery: appears once photos are listed in "gallery" (config.js).
+  function renderGallery() {
+    var section = $("#gallery-section");
+    if (!section) return;
+    var list = C.gallery || [];
+    section.hidden = list.length === 0;
+    $("#gallery-grid").innerHTML = list.map(function (g) {
+      return '<figure class="gallery-item"><img src="' + esc(g.image) + '" alt="' + esc(g.caption[lang]) +
+        '" loading="lazy"><figcaption>' + esc(g.caption[lang]) + "</figcaption></figure>";
+    }).join("");
+  }
+
+  // Certificates only appear once images are listed in config.js.
+  function renderCertificates() {
+    var section = $("#cert-section");
+    if (!section) return;
+    var list = C.certificates || [];
+    section.hidden = list.length === 0;
+    $("#cert-grid").innerHTML = list.map(function (c) {
+      return '<figure class="card cert"><a href="' + esc(c.image) + '" target="_blank" rel="noopener">' +
+        '<img src="' + esc(c.image) + '" alt="' + esc(c.title[lang]) + '" loading="lazy"></a>' +
+        "<figcaption>" + esc(c.title[lang]) + "</figcaption></figure>";
+    }).join("");
+  }
+
+  function renderAreas() {
+    var list = $("#area-list");
+    if (list) {
+      list.innerHTML = C.deliveryAreas.map(function (a) {
+        return "<li>" + icon("pin") + "<span>" + esc(a[lang]) + "</span></li>";
+      }).join("");
+    }
+    var select = $("#area-select");
+    if (!select) return;
+    var html = '<option value="">' + esc(s("area.placeholder")) + "</option>";
+    C.deliveryAreas.forEach(function (a, i) {
+      html += '<option value="' + i + '">' + esc(a[lang]) + "</option>";
+    });
+    html += '<option value="other">' + esc(s("area.other")) + "</option>";
+    select.innerHTML = html;
+    $("#area-result").hidden = true;
+  }
+
+  function showAreaResult() {
+    var value = $("#area-select").value;
+    var box = $("#area-result");
+    if (!value) { box.hidden = true; return; }
+    var text, href, label;
+    if (value === "other") {
+      text = s("area.ask");
+      href = waLink(s("wa.areaAsk"));
+      label = s("area.askBtn");
+    } else {
+      var area = C.deliveryAreas[Number(value)][lang];
+      text = fill(s("area.yes"), { area: area });
+      href = waLink(fill(s("wa.areaYes"), { area: area }));
+      label = s("cta.whatsapp");
+    }
+    box.innerHTML = "<p>" + esc(text) + '</p><a class="btn btn-wa" target="_blank" rel="noopener" href="' +
+      esc(href) + '">' + WA_ICON + "<span>" + esc(label) + "</span></a>";
+    box.hidden = false;
+  }
+
+  /* ---------- contact details from config.js ---------- */
+
+  function applyConfig() {
+    // data-wa="bulk" uses the "wa.bulk" message, data-wa="feedback" uses "wa.feedback", etc.
+    $$("[data-wa]").forEach(function (a) { a.href = waLink(s("wa." + (a.getAttribute("data-wa") || "general"))); });
+    $$("[data-phone-link]").forEach(function (a) { a.href = "tel:" + C.phoneLink; });
+    $$("[data-phone-text]").forEach(function (el) { el.textContent = C.phoneDisplay; });
+    $$("[data-email-link]").forEach(function (a) { a.href = "mailto:" + C.email; });
+    $$("[data-email-text]").forEach(function (el) { el.textContent = C.email; });
+    $$("[data-address]").forEach(function (el) { el.textContent = C.address[lang]; });
+    $$("[data-hours]").forEach(function (el) { el.textContent = C.hours[lang]; });
+    $$("[data-map-link]").forEach(function (a) { a.href = C.mapUrl; });
+  }
+
+  /* ---------- language switching ---------- */
+
+  var urduFontLoaded = false;
+  function loadUrduFont() {
+    // The Nastaliq font is large, so it is only downloaded when Urdu is used.
+    if (urduFontLoaded) return;
+    urduFontLoaded = true;
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap";
+    document.head.appendChild(link);
+  }
+
+  function setLang(next, remember) {
+    lang = LANGS.indexOf(next) > -1 ? next : "en";
+    var root = document.documentElement;
+    root.lang = lang;
+    root.dir = lang === "ur" ? "rtl" : "ltr";
+    if (lang === "ur") loadUrduFont();
+
+    // Static text: any element with data-i18n="key"
+    $$("[data-i18n]").forEach(function (el) { el.textContent = s(el.getAttribute("data-i18n")); });
+    // Attributes: data-i18n-attr="placeholder:key;aria-label:key"
+    $$("[data-i18n-attr]").forEach(function (el) {
+      el.getAttribute("data-i18n-attr").split(";").forEach(function (pair) {
+        var parts = pair.split(":");
+        if (parts.length === 2) el.setAttribute(parts[0].trim(), s(parts[1].trim()));
+      });
+    });
+
+    // Page title + description: "meta.<page>.title", or the home page's "meta.title".
+    var titleKey = "meta." + PAGE + ".title", descKey = "meta." + PAGE + ".desc";
+    document.title = D.strings.en[titleKey] ? s(titleKey) : s("meta.title");
+    var desc = $('meta[name="description"]');
+    if (desc) desc.setAttribute("content", D.strings.en[descKey] ? s(descKey) : s("meta.desc"));
+
+    $$("[data-lang]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-lang") === lang));
+    });
+
+    renderProducts();
+    renderTrustStrip();
+    renderIconCards("#why-grid", D.why);
+    renderIconCards("#values-grid", D.values);
+    renderIconCards("#segments-grid", D.segments);
+    renderSteps("#order-steps", D.orderSteps);
+    renderSteps("#process-steps", D.process);
+    renderFaqs();
+    renderTestimonials();
+    renderTips();
+    renderPrivacy();
+    renderCertificates();
+    renderGallery();
+    renderAreas();
+    applyConfig();
+    revealOnScroll();
+
+    if (remember) {
+      try { localStorage.setItem("lang", lang); } catch (e) { /* private mode: ignore */ }
+    }
+  }
+
+  function initialLang() {
+    // ?lang=ur in the address bar wins, then the visitor's last choice, then English.
+    var fromUrl = new URLSearchParams(location.search).get("lang");
+    if (LANGS.indexOf(fromUrl) > -1) return fromUrl;
+    try {
+      var saved = localStorage.getItem("lang");
+      if (LANGS.indexOf(saved) > -1) return saved;
+    } catch (e) { /* ignore */ }
+    return "en";
+  }
+
+  /* ---------- structured data for Google ---------- */
+
+  function addJsonLd(data) {
+    var tag = document.createElement("script");
+    tag.type = "application/ld+json";
+    tag.textContent = JSON.stringify(data);
+    document.head.appendChild(tag);
+  }
+
+  function addSchema() {
+    addJsonLd({
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Al-Shaoor Water Supply",
+      "description": D.strings.en["meta.desc"],
+      "url": C.siteUrl,
+      "telephone": C.phoneLink,
+      "email": C.email,
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": C.address.en,
+        "addressLocality": "Rawalpindi",
+        "addressRegion": "Punjab",
+        "addressCountry": "PK"
+      },
+      "areaServed": [
+        { "@type": "City", "name": "Rawalpindi" },
+        { "@type": "City", "name": "Islamabad" }
+      ]
+    });
+    if (PAGE === "faq") {
+      addJsonLd({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": D.faqs.map(function (f) {
+          return { "@type": "Question", "name": f.q.en, "acceptedAnswer": { "@type": "Answer", "text": f.a.en } };
+        })
+      });
+    }
+  }
+
+  /* ---------- scroll animations ----------
+     Elements fade up as they scroll into view. Skipped when the visitor's
+     device asks for reduced motion, or the browser is too old. */
+
+  var REVEAL = ".section-head, .card, .gallery-item, .about-photo, .why-item, .step, .faq, .area-list li, .trust-strip, " +
+    ".two-col > div, .mission, .cta-band .container, .area-inner, .prose h2, .prose p";
+  var canAnimate = "IntersectionObserver" in window &&
+    !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var observer = canAnimate ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      observer.unobserve(el);
+      el.classList.add("in");
+      // once shown, drop the stagger delay so hover effects respond instantly
+      setTimeout(function () { el.style.transitionDelay = ""; el.classList.add("done"); }, 900);
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }) : null;
+
+  function revealOnScroll() {
+    if (!observer) return;
+    $$(REVEAL).forEach(function (el) {
+      if (el.classList.contains("reveal")) return;
+      // stagger items that sit side by side
+      var index = Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.style.transitionDelay = (index % 6) * 70 + "ms";
+      el.classList.add("reveal");
+      observer.observe(el);
+    });
+  }
+
+  /* ---------- events ---------- */
+
+  function bindEvents() {
+    // Header gets a solid background + shadow once the page is scrolled
+    var header = $(".site-header");
+    function onScroll() { header.classList.toggle("scrolled", window.scrollY > 12); }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // Language buttons
+    $$("[data-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () { setLang(btn.getAttribute("data-lang"), true); });
+    });
+
+    // Mobile menu
+    var toggle = $("#menu-toggle");
+    var nav = $("#site-nav");
+    function closeMenu() {
+      nav.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+    }
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
+
+    // Product quantity steppers (one listener for the whole grid)
+    var grid = $("#product-grid");
+    if (grid) {
+      grid.addEventListener("click", function (e) {
+        var step = e.target.closest("[data-step]");
+        if (!step) return;
+        var card = step.closest(".product");
+        var out = $("[data-qty]", card);
+        var qty = Math.min(99, Math.max(1, Number(out.textContent) + Number(step.getAttribute("data-step"))));
+        out.textContent = qty;
+        var link = $("[data-order]", card);
+        link.href = orderLink(Number(link.getAttribute("data-order")), qty);
+      });
+    }
+
+    // Delivery-area checker
+    var areaSelect = $("#area-select");
+    if (areaSelect) areaSelect.addEventListener("change", showAreaResult);
+
+    // Contact form: opens WhatsApp with the visitor's message (no server needed)
+    var form = $("#contact-form");
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var message = fill(s("wa.form"), {
+          name: form.elements.name.value.trim(),
+          phone: form.elements.phone.value.trim(),
+          message: form.elements.message.value.trim()
+        });
+        window.open(waLink(message), "_blank", "noopener");
+      });
+    }
+  }
+
+  /* ---------- start ---------- */
+
+  buildLayout();
+  applyPhotos();
+  addSchema();
+  bindEvents();
+  setLang(initialLang(), false);
+})();

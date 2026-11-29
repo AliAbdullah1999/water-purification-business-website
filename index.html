@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<!--
+  Al-Shaoor Water Supply — index.html
+  -----------------------------------------------------------------
+  HOW TO UPDATE THIS SITE
+    Contact details (WhatsApp, phone, email, address) -> assets/js/config.js
+    All text in English and Urdu                      -> assets/js/content.js
+    Menu, header and footer (shared by every page)    -> assets/js/main.js
+    Colours and layout                                -> assets/css/styles.css
+
+  The English text in this file is only the default shown before the scripts
+  run. To change wording, edit content.js (not this file), otherwise your
+  change will be overwritten when the page loads.
+-->
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Al-Shaoor Water Supply | Bottled Water Delivery in Rawalpindi &amp; Islamabad</title>
+  <meta name="description" content="Pure, safe bottled drinking water with free doorstep delivery in Rawalpindi and selected Islamabad areas. 19 liter, 12 liter, 6 liter, 1.5 liter and 500 ml bottles. Order on WhatsApp.">
+  <meta name="theme-color" content="#0EA5E9">
+
+  <!-- Social sharing preview (WhatsApp, Facebook) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Al-Shaoor Water Supply">
+  <meta property="og:title" content="Al-Shaoor Water Supply | Bottled Water Delivery in Rawalpindi &amp; Islamabad">
+  <meta property="og:description" content="Pure, safe bottled drinking water with free doorstep delivery in Rawalpindi and selected Islamabad areas. 19 liter, 12 liter, 6 liter, 1.5 liter and 500 ml bottles. Order on WhatsApp.">
+
+  <!-- Browser-tab icon (simple water drop). Replace with your logo when ready. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230EA5E9' d='M16 2c7 9 10 14 10 18a10 10 0 0 1-20 0c0-4 3-9 10-18z'/%3E%3C/svg%3E">
+
+  <!-- English font. The Urdu font (Noto Nastaliq Urdu) is loaded by main.js only when Urdu is selected. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap">
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="home">
+  <!-- The header, menu, footer and floating WhatsApp button are added by assets/js/main.js -->
+
+  <main id="main">
+    <!-- ============================ HERO ============================ -->
+    <section class="hero">
+      <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="pill"><svg class="icon" aria-hidden="true"><use href="#i-truck"></use></svg><span data-i18n="hero.badge">Free doorstep delivery</span></span>
+          <p class="tagline" data-i18n="hero.tagline">Pure. Safe. Fresh.</p>
+          <h1 data-i18n="hero.title">Pure Water You Can Trust &amp; Drink</h1>
+          <p class="lead" data-i18n="hero.sub">Al-Shaoor Water Supply provides clean, safe bottled drinking water in Rawalpindi and Islamabad for healthy everyday hydration.</p>
+          <div class="hero-actions">
+            <a class="btn btn-wa btn-lg" data-wa="general" target="_blank" rel="noopener" href="contact.html"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span data-i18n="cta.whatsapp">Order on WhatsApp</span></a>
+            <a class="btn btn-ghost btn-lg" href="products.html" data-i18n="hero.cta2">View Products</a>
+          </div>
+          <ul class="hero-points">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span data-i18n="hero.point1">Multi-stage purification</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span data-i18n="hero.point2">Regular quality checks</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span data-i18n="hero.point3">Rawalpindi-based</span></li>
+          </ul>
+        </div>
+        <!-- Hero illustration. Replace with a real product photo (WebP) when available. -->
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-circle"></div>
+          <div id="hero-bottle" class="hero-bottle"></div>
+          <span class="chip chip-1" data-i18n="hero.chip1">19 Liter</span>
+          <span class="chip chip-2" data-i18n="hero.chip2">Free Delivery</span>
+        </div>
+      </div>
+      <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 40c180 40 360 40 540 15s360-40 540-15 240 30 360 20v30H0z"/>
+      </svg>
+    </section>
+
+    <!-- Trust strip: built by main.js from the "why" list in content.js -->
+    <div class="container"><ul id="trust-strip" class="trust-strip"></ul></div>
+
+    <!-- ============================ ABOUT (short) ============================ -->
+    <section class="section">
+      <div class="container two-col">
+        <div>
+          <p class="eyebrow" data-i18n="about.eyebrow">About Us</p>
+          <h2 data-i18n="about.title">Pure Water. Honest Commitment.</h2>
+          <p data-i18n="about.p1">Al-Shaoor Water Supply is a trusted bottled drinking water brand based in Rawalpindi, dedicated to delivering pure, safe, and refreshing water for everyday use. We believe clean water is a basic necessity, not a luxury.</p>
+          <a class="text-link" href="about.html" data-i18n="home.aboutLink">Read our story</a>
+        </div>
+        <aside class="card serve-card">
+          <h3 data-i18n="about.serveTitle">Who we serve</h3>
+          <ul class="check-list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span data-i18n="about.serve1">Homes &amp; families</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span data-i18n="about.serve2">Offices &amp; shops</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span data-i18n="about.serve3">Events &amp; weddings</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span data-i18n="about.serve4">Corporate supply</span></li>
+          </ul>
+          <a class="btn btn-wa btn-block" data-wa="general" target="_blank" rel="noopener" href="contact.html"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span data-i18n="cta.whatsapp">Order on WhatsApp</span></a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================ PRODUCTS ============================ -->
+    <section class="section section-tint">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow" data-i18n="products.eyebrow">Our Water Solutions</p>
+          <h2 data-i18n="products.title">A size for every need</h2>
+          <p data-i18n="products.sub">From a small bottle for the road to a 19 liter bottle for your dispenser — all with free delivery.</p>
+        </header>
+        <!-- Product cards are built from the "products" list in assets/js/content.js -->
+        <div id="product-grid" class="product-grid"></div>
+        <p class="section-foot"><a class="text-link" href="products.html" data-i18n="home.productsLink">See how to order</a></p>
+      </div>
+    </section>
+
+    <!-- ============================ WHY CHOOSE US ============================ -->
+    <section class="section">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow" data-i18n="why.eyebrow">Why Choose Us</p>
+          <h2 data-i18n="why.title">Water your family can rely on</h2>
+        </header>
+        <ul id="why-grid" class="why-grid"></ul>
+        <p class="section-foot"><a class="text-link" href="quality.html" data-i18n="home.whyLink">See how we purify our water</a></p>
+      </div>
+    </section>
+
+    <!-- Delivery-area checker: filled in by main.js, areas come from config.js -->
+    <section data-area-band></section>
+
+    <!-- ============================ TESTIMONIALS ============================ -->
+    <section class="section">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow" data-i18n="clients.eyebrow">Trusted Clients</p>
+          <h2 data-i18n="clients.title">Trusted by homes and offices across the twin cities</h2>
+        </header>
+        <!-- Built from the "testimonials" list in assets/js/content.js (currently SAMPLES) -->
+        <div id="testimonial-grid" class="testimonial-grid"></div>
+        <p class="section-foot"><a class="text-link" href="clients.html" data-i18n="home.clientsLink">See all reviews</a></p>
+      </div>
+    </section>
+
+    <!-- ============================ FAQ (first 4) ============================ -->
+    <section class="section section-tint">
+      <div class="container narrow">
+        <header class="section-head">
+          <p class="eyebrow" data-i18n="faq.eyebrow">FAQ</p>
+          <h2 data-i18n="faq.title">Frequently asked questions</h2>
+        </header>
+        <div class="faq-list" data-faqs data-limit="4"></div>
+        <p class="section-foot"><a class="text-link" href="faq.html" data-i18n="home.faqLink">See all questions</a></p>
+      </div>
+    </section>
+
+    <!-- "Ready for fresh water?" band: filled in by main.js -->
+    <section data-band></section>
+  </main>
+
+  <noscript>
+    <p style="padding:1rem;text-align:center">Please enable JavaScript to see the menu, products and the Urdu version of this site.</p>
+  </noscript>
+
+  <!-- Order matters: details, then text, then behaviour -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

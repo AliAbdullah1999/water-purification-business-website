@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!--
+  Al-Shaoor Water Supply — about.html
+  -----------------------------------------------------------------
+  HOW TO UPDATE THIS SITE
+    Contact details (WhatsApp, phone, email, address) -> assets/js/config.js
+    All text in English and Urdu                      -> assets/js/content.js
+    Menu, header and footer (shared by every page)    -> assets/js/main.js
+    Colours and layout                                -> assets/css/styles.css
+
+  The English text in this file is only the default shown before the scripts
+  run. To change wording, edit content.js (not this file), otherwise your
+  change will be overwritten when the page loads.
+-->
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us | Al-Shaoor Water Supply</title>
+  <meta name="description" content="Al-Shaoor Water Supply is a Rawalpindi-based bottled drinking water brand. Learn about our mission, our values and the people we serve.">
+  <meta name="theme-color" content="#0EA5E9">
+
+  <!-- Social sharing preview (WhatsApp, Facebook) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Al-Shaoor Water Supply">
+  <meta property="og:title" content="About Us | Al-Shaoor Water Supply">
+  <meta property="og:description" content="Al-Shaoor Water Supply is a Rawalpindi-based bottled drinking water brand. Learn about our mission, our values and the people we serve.">
+
+  <!-- Browser-tab icon (simple water drop). Replace with your logo when ready. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230EA5E9' d='M16 2c7 9 10 14 10 18a10 10 0 0 1-20 0c0-4 3-9 10-18z'/%3E%3C/svg%3E">
+
+  <!-- English font. The Urdu font (Noto Nastaliq Urdu) is loaded by main.js only when Urdu is selected. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap">
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="about">
+  <!-- The header, menu, footer and floating WhatsApp button are added by assets/js/main.js -->
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow" data-i18n="about.eyebrow">About Us</p>
+        <h1 data-i18n="about.title">Pure Water. Honest Commitment.</h1>
+        <p data-i18n="aboutpage.sub">A Rawalpindi company with one simple promise: clean water, delivered honestly.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container two-col">
+        <div>
+          <!-- Photo: appears when "images.about" is set in assets/js/config.js -->
+          <figure id="about-photo" class="about-photo" hidden></figure>
+          <h2 data-i18n="about.storyTitle">Our story</h2>
+          <p data-i18n="about.p1">Al-Shaoor Water Supply is a trusted bottled drinking water brand based in Rawalpindi, dedicated to delivering pure, safe, and refreshing water for everyday use. We believe clean water is a basic necessity, not a luxury.</p>
+          <p data-i18n="about.p2">Our water goes through a strict multi-stage purification process and is checked for quality before it is sealed in hygienic packaging. From our plant to your doorstep, we are committed to protecting your health and supporting a better, healthier lifestyle for the Rawalpindi community.</p>
+          <h2 data-i18n="about.missionTitle">Our mission</h2>
+          <p class="mission" data-i18n="about.mission">To make clean, safe drinking water easy to get for every home and workplace in the twin cities — delivered on time, by people you can trust.</p>
+        </div>
+        <aside class="card serve-card">
+          <h3 data-i18n="about.serveTitle">Who we serve</h3>
+          <ul class="check-list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span data-i18n="about.serve1">Homes &amp; families</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span data-i18n="about.serve2">Offices &amp; shops</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span data-i18n="about.serve3">Events &amp; weddings</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span data-i18n="about.serve4">Corporate supply</span></li>
+          </ul>
+          <a class="btn btn-wa btn-block" data-wa="general" target="_blank" rel="noopener" href="contact.html"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span data-i18n="cta.whatsapp">Order on WhatsApp</span></a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-tint">
+      <div class="container">
+        <header class="section-head">
+          
+          <h2 data-i18n="about.valuesTitle">What we stand for</h2>
+        </header>
+        <!-- Built from the "values" list in assets/js/content.js -->
+        <ul id="values-grid" class="why-grid"></ul>
+        <p class="section-foot"><a class="text-link" href="quality.html" data-i18n="home.whyLink">See how we purify our water</a></p>
+      </div>
+    </section>
+
+    <!-- Photo gallery: hidden until photos are listed in "gallery" in assets/js/config.js -->
+    <section id="gallery-section" class="section" hidden>
+      <div class="container">
+        <header class="section-head">
+          <h2 data-i18n="about.galleryTitle">Our plant and delivery</h2>
+        </header>
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- "Ready for fresh water?" band: filled in by main.js -->
+    <section data-band></section>
+  </main>
+
+  <noscript>
+    <p style="padding:1rem;text-align:center">Please enable JavaScript to see the menu, products and the Urdu version of this site.</p>
+  </noscript>
+
+  <!-- Order matters: details, then text, then behaviour -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

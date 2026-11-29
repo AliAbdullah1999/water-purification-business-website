@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!--
+  Al-Shaoor Water Supply — privacy.html
+  -----------------------------------------------------------------
+  HOW TO UPDATE THIS SITE
+    Contact details (WhatsApp, phone, email, address) -> assets/js/config.js
+    All text in English and Urdu                      -> assets/js/content.js
+    Menu, header and footer (shared by every page)    -> assets/js/main.js
+    Colours and layout                                -> assets/css/styles.css
+
+  The English text in this file is only the default shown before the scripts
+  run. To change wording, edit content.js (not this file), otherwise your
+  change will be overwritten when the page loads.
+-->
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy | Al-Shaoor Water Supply</title>
+  <meta name="description" content="How Al-Shaoor Water Supply handles the information you share when you order or contact us.">
+  <meta name="theme-color" content="#0EA5E9">
+
+  <!-- Social sharing preview (WhatsApp, Facebook) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Al-Shaoor Water Supply">
+  <meta property="og:title" content="Privacy Policy | Al-Shaoor Water Supply">
+  <meta property="og:description" content="How Al-Shaoor Water Supply handles the information you share when you order or contact us.">
+
+  <!-- Browser-tab icon (simple water drop). Replace with your logo when ready. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230EA5E9' d='M16 2c7 9 10 14 10 18a10 10 0 0 1-20 0c0-4 3-9 10-18z'/%3E%3C/svg%3E">
+
+  <!-- English font. The Urdu font (Noto Nastaliq Urdu) is loaded by main.js only when Urdu is selected. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap">
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="privacy">
+  <!-- The header, menu, footer and floating WhatsApp button are added by assets/js/main.js -->
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow" data-i18n="footer.pages">Pages</p>
+        <h1 data-i18n="privacy.title">Privacy Policy</h1>
+        
+      </div>
+    </section>
+
+    <section class="section">
+      <!-- Built from the "privacy" list in assets/js/content.js. Review the wording before going live. -->
+      <div id="privacy-body" class="container narrow prose"></div>
+    </section>
+  </main>
+
+  <noscript>
+    <p style="padding:1rem;text-align:center">Please enable JavaScript to see the menu, products and the Urdu version of this site.</p>
+  </noscript>
+
+  <!-- Order matters: details, then text, then behaviour -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

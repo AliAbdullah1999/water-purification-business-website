@@ -1,0 +1,88 @@
+/* =====================================================================
+   Al-Shaoor Water Supply — BUSINESS DETAILS
+   ---------------------------------------------------------------------
+   This is the ONLY file you need to edit to change the WhatsApp number,
+   phone, email, address, opening hours and delivery areas.
+
+   Everything marked  PLACEHOLDER  must be replaced before going live.
+   Keep the quotation marks and commas exactly as they are.
+   ===================================================================== */
+
+window.SITE_CONFIG = {
+
+  /* WhatsApp number that receives orders.  PLACEHOLDER
+     Format: country code + number, digits only. No "+", no spaces, no leading 0.
+     Example: 0300-1234567  ->  "923001234567"                                   */
+  whatsappNumber: "923000000000",
+
+  /* Phone number.  PLACEHOLDER
+     phoneDisplay = how it looks on the page.
+     phoneLink    = what gets dialled when tapped (start with +92, no spaces).   */
+  phoneDisplay: "+92 300 0000000",
+  phoneLink: "+923000000000",
+
+  /* Email address.  PLACEHOLDER */
+  email: "info@example.com",
+
+  /* Physical address, in English and Urdu.  PLACEHOLDER */
+  address: {
+    en: "[Your street address], Rawalpindi, Pakistan",
+    ur: "[آپ کا مکمل پتہ]، راولپنڈی، پاکستان"
+  },
+
+  /* Google Maps link for the "Open in Google Maps" button.  PLACEHOLDER
+     Open Google Maps, find your location, press Share, copy the link, paste here. */
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=Rawalpindi",
+
+  /* Delivery / opening hours, in English and Urdu.  PLACEHOLDER */
+  hours: {
+    en: "Monday – Saturday, 9:00 am – 7:00 pm",
+    ur: "پیر تا ہفتہ، صبح 9 بجے سے شام 7 بجے تک"
+  },
+
+  /* Your website address once it is live (used for search engines).  PLACEHOLDER */
+  siteUrl: "https://www.example.com/",
+
+  /* REAL PHOTOS.  OPTIONAL
+     Save each photo in the assets/img/ folder, then write its file name here.
+     While a line is left empty ( "" ) the site shows its drawing instead.
+     See assets/img/README.txt for the best sizes.
+
+     Product photos are set per product in content.js (the "image" line).     */
+  images: {
+    // These four are STOCK PHOTOS (see assets/img/CREDITS.txt). Replace them with
+    // your own photos when you have them: save your photo over the file, or put a
+    // new file in assets/img/ and change the name here.
+    hero: "assets/img/hero.jpg",      // home page, beside the headline
+    about: "assets/img/about.jpg",    // About page, above "Our story"
+    banner: "assets/img/banner.jpg",  // behind the blue banner on inner pages
+    band: "assets/img/band.jpg"       // behind the blue "Ready for fresh water?" and delivery-checker bands
+  },
+
+  /* PHOTO GALLERY on the About page (plant, delivery van, team).  OPTIONAL
+     Leave the list empty ( [] ) and the gallery stays hidden. To add a photo,
+     put a line like this between the square brackets:
+       { image: "assets/img/plant.webp", caption: { en: "Our filling plant", ur: "ہمارا فلنگ پلانٹ" } },  */
+  gallery: [],
+
+  /* Certificates / lab reports shown on the Quality page.  OPTIONAL
+     Leave the list empty ( [] ) and the section stays hidden.
+     To show one: save the image in assets/img/ and add a line like this
+     between the square brackets:
+       { image: "assets/img/lab-report.jpg", title: { en: "Lab report", ur: "لیب رپورٹ" } },  */
+  certificates: [],
+
+  /* Areas shown in the "Do we deliver to your area?" checker.  PLACEHOLDER
+     Replace with the areas you really deliver to. Add or remove lines freely;
+     each line needs an English name (en) and an Urdu name (ur).                 */
+  deliveryAreas: [
+    { en: "Saddar, Rawalpindi",           ur: "صدر، راولپنڈی" },
+    { en: "Satellite Town, Rawalpindi",   ur: "سیٹلائٹ ٹاؤن، راولپنڈی" },
+    { en: "Chaklala Scheme 3, Rawalpindi", ur: "چکلالہ اسکیم 3، راولپنڈی" },
+    { en: "Westridge, Rawalpindi",        ur: "ویسٹریج، راولپنڈی" },
+    { en: "Gulraiz, Rawalpindi",          ur: "گلریز، راولپنڈی" },
+    { en: "Bahria Town, Rawalpindi",      ur: "بحریہ ٹاؤن، راولپنڈی" },
+    { en: "I-8, Islamabad",               ur: "آئی ایٹ، اسلام آباد" },
+    { en: "G-13, Islamabad",              ur: "جی تھرٹین، اسلام آباد" }
+  ]
+};
