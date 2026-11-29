@@ -56,7 +56,15 @@ window.SITE_CONFIG = {
     hero: "assets/img/hero.jpg",      // home page, beside the headline
     about: "assets/img/about.jpg",    // About page, above "Our story"
     banner: "assets/img/banner.jpg",  // behind the blue banner on inner pages
-    band: "assets/img/band.jpg"       // behind the blue "Ready for fresh water?" and delivery-checker bands
+    band: "assets/img/band.jpg",       // behind the blue "Ready for fresh water?" and delivery-checker bands
+
+    // Photos shown beside or above the text on individual pages
+    home: "assets/img/home.jpg",          // home page, "Our mission" section
+    products: "assets/img/products.jpg",  // Products page, beside "Need a regular or bulk supply?"
+    quality: "assets/img/quality.jpg",    // Quality page, beside the storage tips
+    delivery: "",                         // Delivery page, under the list of areas (empty: no suitable photo yet)
+    business: "",                         // Offices & Events page, top (empty: no suitable photo yet)
+    clients: "assets/img/clients.jpg"     // Clients page, beside "Are you our customer?"
   },
 
   /* PHOTO GALLERY on the About page (plant, delivery van, team).  OPTIONAL

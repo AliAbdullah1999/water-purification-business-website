@@ -111,6 +111,9 @@ window.SITE_CONTENT = {
       "nav.business": "Offices & Events",
       "nav.privacy": "Privacy Policy",
       "footer.pages": "Pages",
+      "footer.company": "Company",
+      "footer.services": "Products & Service",
+      "footer.help": "Help",
 
       "meta.about.title": "About Us | Al-Shaoor Water Supply",
       "meta.about.desc": "Al-Shaoor Water Supply is a Rawalpindi-based bottled drinking water brand. Learn about our mission, our values and the people we serve.",
@@ -290,6 +293,9 @@ window.SITE_CONTENT = {
       "nav.business": "دفاتر اور تقریبات",
       "nav.privacy": "رازداری کی پالیسی",
       "footer.pages": "صفحات",
+      "footer.company": "کمپنی",
+      "footer.services": "مصنوعات اور سروس",
+      "footer.help": "مدد",
 
       "meta.about.title": "ہمارے بارے میں | الشعور واٹر سپلائی",
       "meta.about.desc": "الشعور واٹر سپلائی راولپنڈی کا پینے کے پانی کا برانڈ ہے۔ ہمارے مقصد، ہماری اقدار اور ہماری خدمات کے بارے میں جانیں۔",
@@ -637,11 +643,11 @@ window.SITE_CONTENT = {
       p: { en: "Orders and messages are sent through WhatsApp, which has its own privacy policy. The contact form on this website opens WhatsApp on your device; the website itself does not store your message.", ur: "آرڈر اور پیغامات واٹس ایپ کے ذریعے بھیجے جاتے ہیں، جس کی اپنی رازداری کی پالیسی ہے۔ اس ویب سائٹ کا رابطہ فارم آپ کے فون میں واٹس ایپ کھولتا ہے؛ ویب سائٹ خود آپ کا پیغام محفوظ نہیں کرتی۔" } },
     { h: { en: "This website", ur: "یہ ویب سائٹ" },
       p: { en: "This website does not use advertising or tracking cookies. It remembers your language choice on your own device, and loads its fonts from Google Fonts.", ur: "یہ ویب سائٹ اشتہاری یا ٹریکنگ کوکیز استعمال نہیں کرتی۔ یہ صرف آپ کی منتخب کردہ زبان آپ کے اپنے فون یا کمپیوٹر میں یاد رکھتی ہے، اور اپنے فونٹس گوگل فونٹس سے لیتی ہے۔" } },
-    /* PHOTO CREDITS: required by the licence of the two stock photos (hero.jpg, about.jpg).
-       Delete this block once BOTH have been replaced with your own photos. */
+    /* PHOTO CREDITS: required by the licence of the stock photos marked CC BY in assets/img/CREDITS.txt.
+       Shorten it as you replace those photos with your own; delete it once none are left. */
     { h: { en: "Photo credits", ur: "تصاویر کا حوالہ" },
-      p: { en: "“Hands pour water from a bottle into a glass” by Nenad Stojković and “Person pours water from a bottle into a glass in a kitchen” by Shixart1985, both via Wikimedia Commons, licensed under CC BY 2.0 (creativecommons.org/licenses/by/2.0), cropped to fit. Water texture photos are in the public domain.",
-           ur: "”Hands pour water from a bottle into a glass“ از Nenad Stojković اور ”Person pours water from a bottle into a glass in a kitchen“ از Shixart1985، دونوں وکی میڈیا کامنز سے، لائسنس CC BY 2.0 (creativecommons.org/licenses/by/2.0) کے تحت، ضرورت کے مطابق تراشی گئی ہیں۔ پانی کی سطح کی تصاویر پبلک ڈومین میں ہیں۔" } },
+      p: { en: "Stock photos on this site are used under the CC BY 2.0 licence (creativecommons.org/licenses/by/2.0), via Wikimedia Commons, and are cropped to fit: “Hands pour water from a bottle into a glass” by Nenad Stojković; “Person pours water from a bottle into a glass in a kitchen”, “Person fills a glass with water from a bottle at home”, “Woman drinks water from a glass in a modern kitchen” and “Woman holding a glass of water while sitting on a mat in a home setting” by Shixart1985; “Blue Yellow Water Drop” by Joe Dyer. The remaining photos are in the public domain.",
+           ur: "اس ویب سائٹ کی اسٹاک تصاویر وکی میڈیا کامنز سے لائسنس CC BY 2.0 (creativecommons.org/licenses/by/2.0) کے تحت لی گئی ہیں اور ضرورت کے مطابق تراشی گئی ہیں: ”Hands pour water from a bottle into a glass“ از Nenad Stojković؛ ”Person pours water from a bottle into a glass in a kitchen“، ”Person fills a glass with water from a bottle at home“، ”Woman drinks water from a glass in a modern kitchen“ اور ”Woman holding a glass of water while sitting on a mat in a home setting“ از Shixart1985؛ ”Blue Yellow Water Drop“ از Joe Dyer۔ باقی تصاویر پبلک ڈومین میں ہیں۔" } },
     { h: { en: "Your choices", ur: "آپ کا اختیار" },
       p: { en: "If you would like us to correct or delete your details, message us on WhatsApp or use the details on our Contact page.", ur: "اگر آپ اپنی معلومات درست یا حذف کروانا چاہیں تو ہمیں واٹس ایپ پر پیغام بھیجیں یا رابطہ کے صفحے پر دی گئی تفصیلات استعمال کریں۔" } }
   ],

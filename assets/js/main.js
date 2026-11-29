@@ -137,21 +137,49 @@
         "</div>" +
       "</div></header>";
 
+    // FOOTER LAYOUT
+    //   top strip : short call to action + WhatsApp button
+    //   columns   : brand | Company | Products & Service | Help | contact details
+    //   bottom bar: copyright + privacy link
+    // To move a page to another column, move its id between the lists below.
+    var FOOTER_GROUPS = [
+      { title: "footer.company",  pages: ["about", "quality", "clients"] },
+      { title: "footer.services", pages: ["products", "delivery", "business"] },
+      { title: "footer.help",     pages: ["faq", "contact", "privacy"] }
+    ];
+    var linkFor = function (id) {
+      var p = PAGES.filter(function (x) { return x.id === id; })[0];
+      return p ? '<li><a href="' + p.file + '"' + (p.id === PAGE ? ' aria-current="page"' : "") +
+        ' data-i18n="' + p.label + '"></a></li>' : "";
+    };
+    var contactRow = function (iconName, inner) {
+      return '<li><span class="footer-icon">' + icon(iconName) + "</span><span>" + inner + "</span></li>";
+    };
+
     var footer =
-      '<footer class="site-footer"><div class="container footer-grid">' +
-        "<div>" + logo("logo-light") + '<p data-i18n="footer.about"></p></div>' +
-        '<nav aria-label="Footer"><h3 data-i18n="footer.pages"></h3><ul class="footer-links">' +
-          pageLinks(false).map(function (a) { return "<li>" + a + "</li>"; }).join("") +
-        "</ul></nav>" +
-        '<div><h3 data-i18n="contact.quick"></h3><ul>' +
-          '<li><a data-phone-link href="contact.html"><bdi dir="ltr" data-phone-text></bdi></a></li>' +
-          '<li><a data-email-link href="contact.html"><bdi dir="ltr" data-email-text></bdi></a></li>' +
-          "<li><span data-address></span></li>" +
-          "<li><span data-hours></span></li>" +
-        "</ul></div>" +
-      "</div>" +
-      '<div class="container footer-bottom"><p>&copy; ' + new Date().getFullYear() +
-        ' <span dir="ltr">Al-Shaoor Water Supply</span>. <span data-i18n="footer.rights"></span></p></div>' +
+      '<footer class="site-footer">' +
+        '<div class="container footer-cta">' +
+          '<div><h2 data-i18n="band.title"></h2><p data-i18n="band.sub"></p></div>' +
+          '<div class="footer-cta-actions">' + waButton("cta.whatsapp", "general", "btn-lg") +
+            '<a class="btn btn-white btn-lg" href="contact.html" data-i18n="band.contact"></a></div>' +
+        "</div>" +
+        '<div class="container footer-grid">' +
+          '<div class="footer-brand">' + logo("logo-light") + '<p data-i18n="footer.about"></p></div>' +
+          FOOTER_GROUPS.map(function (g) {
+            return '<nav class="footer-col" data-i18n-attr="aria-label:' + g.title + '"><h3 data-i18n="' + g.title + '"></h3><ul>' +
+              g.pages.map(linkFor).join("") + "</ul></nav>";
+          }).join("") +
+          '<div class="footer-col footer-contact"><h3 data-i18n="contact.quick"></h3><ul>' +
+            contactRow("phone", '<a data-phone-link href="contact.html"><bdi dir="ltr" data-phone-text></bdi></a>') +
+            contactRow("mail", '<a data-email-link href="contact.html"><bdi dir="ltr" data-email-text></bdi></a>') +
+            contactRow("pin", "<span data-address></span>") +
+            contactRow("clock", "<span data-hours></span>") +
+          "</ul></div>" +
+        "</div>" +
+        '<div class="container footer-bottom">' +
+          '<p>&copy; ' + new Date().getFullYear() + ' <span dir="ltr">Al-Shaoor Water Supply</span>. <span data-i18n="footer.rights"></span></p>' +
+          '<p><a href="privacy.html" data-i18n="nav.privacy"></a></p>' +
+        "</div>" +
       "</footer>" +
       // Floating WhatsApp button: always visible, the easiest action on mobile
       '<a class="wa-float" data-wa="general" target="_blank" rel="noopener" href="contact.html" data-i18n-attr="aria-label:cta.whatsapp">' +
@@ -169,6 +197,9 @@
     //   <section data-band></section>       -> "Ready for fresh water?" call to action
     //   <section data-area-band></section>  -> delivery-area checker
     $$("[data-band]").forEach(function (el) {
+      // The footer's top strip now shows this call to action on every page, so the
+      // separate band is switched off. Delete the next line to bring the band back.
+      if (true) { el.hidden = true; return; }
       el.className = "cta-band";
       el.innerHTML = '<div class="container"><h2 data-i18n="band.title"></h2><p data-i18n="band.sub"></p>' +
         '<div class="band-actions">' + waButton("cta.whatsapp", "general", "btn-lg") +
@@ -332,6 +363,16 @@
         heroBottle.innerHTML = bottleSVG("can");
       }
     }
+
+    // Page photos: any <figure data-photo="NAME"> shows images.NAME from config.js.
+    // The figure stays hidden while that slot is empty.
+    $$("[data-photo]").forEach(function (fig) {
+      var src = I[fig.getAttribute("data-photo")];
+      if (!src) return;
+      fig.innerHTML = '<img src="' + esc(src) + '" alt="" loading="lazy">';
+      fig.hidden = false;
+      if (fig.parentNode.classList.contains("split")) fig.parentNode.classList.add("has-photo");
+    });
 
     // About page: photo above "Our story"
     var about = $("#about-photo");
@@ -552,7 +593,7 @@
      device asks for reduced motion, or the browser is too old. */
 
   var REVEAL = ".section-head, .card, .gallery-item, .about-photo, .why-item, .step, .faq, .area-list li, .trust-strip, " +
-    ".two-col > div, .mission, .cta-band .container, .area-inner, .prose h2, .prose p";
+    ".two-col > div, .mission, .split-photo, .split-body, .photo-wide, .cta-band .container, .area-inner, .prose h2, .prose p";
   var canAnimate = "IntersectionObserver" in window &&
     !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   var observer = canAnimate ? new IntersectionObserver(function (entries) {

@@ -1,26 +1,32 @@
 PHOTO CREDITS - stock photos currently used on the site
 =======================================================
+All photos come from Wikimedia Commons (commons.wikimedia.org). Search the title there to find the source page.
 
-hero.jpg    "Hands pour water from a bottle into a glass" by Nenad Stojkovic
-            Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
-            Source:  https://commons.wikimedia.org/wiki/File:Hands_pour_water_from_a_bottle_into_a_glass.jpg
+CREDIT REQUIRED (licence CC BY 2.0, https://creativecommons.org/licenses/by/2.0/)
+  hero.jpg      "Hands pour water from a bottle into a glass" by Nenad Stojkovic
+  about.jpg     "Person pours water from a bottle into a glass in a kitchen" by Shixart1985
+  products.jpg  "Person fills a glass with water from a bottle at home" by Shixart1985
+  home.jpg      "Woman drinks water from a glass in a modern kitchen" by Shixart1985
+  clients.jpg   "Woman holding a glass of water while sitting on a mat in a home setting" by Shixart1985
+  quality.jpg   "Blue Yellow Water Drop" by Joe Dyer
 
-about.jpg   "Person pours water from a bottle into a glass in a kitchen" by Shixart1985
-            Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
-            Source:  https://commons.wikimedia.org/wiki/File:Person_pours_water_from_a_bottle_into_a_glass_in_a_kitchen.jpg
-
-banner.jpg  "Blue water ripples" by Jonas Verstuyft
-            Licence: CC0 (public domain, no credit required)
-            Source:  https://commons.wikimedia.org/wiki/File:Blue_water_ripples_(Unsplash).jpg
-
-band.jpg    "Water droplets on blue glass surface" by Photos-public-domain.com
-            Licence: public domain (no credit required)
-            Source:  https://commons.wikimedia.org/wiki/File:Water_droplets_on_blue_glass_surface.jpg
+NO CREDIT REQUIRED (public domain / CC0)
+  banner.jpg    "Blue water ripples" by Jonas Verstuyft (CC0)
+  band.jpg      "Water droplets on blue glass surface" by Photos-public-domain.com
+  delivery.jpg  "FEMA - 35797 - Bottled water sitting on pallets in a truck in Illinois" by Robert Kaufmann (US government work)
+  business.jpg  "FEMA - 35593 - Bottled water in Iowa" by Patsy Lynch (US government work)
 
 IMPORTANT
-- hero.jpg and about.jpg may be used commercially, but ONLY with the credit shown.
-  The credit is on the Privacy Policy page ("Photo credits", in content.js -> privacy).
-  Keep it there for as long as either photo is on the site.
-- These are generic stock photos, not pictures of Al-Shaoor Water Supply's own bottles
-  or premises. Replace them with your own photos when you can, then remove the
-  "Photo credits" block from content.js.
+- The six CC BY photos may be used commercially, but ONLY with the credit shown. The credit is
+  on the Privacy Policy page ("Photo credits", in content.js -> privacy). Keep each photo's
+  credit there for as long as that photo is on the site.
+- home.jpg and clients.jpg show a person. Their faces are turned away or out of focus, but the
+  licence covers the photographer's rights only, not the rights of the person shown. If you
+  want no doubt at all, replace these two first.
+- delivery.jpg and business.jpg show bottled water in the United States, not Al-Shaoor Water
+  Supply's stock or vehicles.
+- These are generic stock photos. Replace them with your own photos when you can.
+
+NOT IN USE
+- delivery.jpg and business.jpg are in this folder but switched off (their lines in config.js
+  are empty), because they did not look right on the pages. You can delete the two files.
