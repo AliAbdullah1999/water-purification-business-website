@@ -13,13 +13,13 @@ window.SITE_CONFIG = {
   /* WhatsApp number that receives orders.  PLACEHOLDER
      Format: country code + number, digits only. No "+", no spaces, no leading 0.
      Example: 0300-1234567  ->  "923001234567"                                   */
-  whatsappNumber: "923000000000",
+  whatsappNumber: "923333515910",
 
   /* Phone number.  PLACEHOLDER
      phoneDisplay = how it looks on the page.
      phoneLink    = what gets dialled when tapped (start with +92, no spaces).   */
-  phoneDisplay: "+92 300 0000000",
-  phoneLink: "+923000000000",
+  phoneDisplay: "+92 333 3515910",
+  phoneLink: "+923333515910",
 
   /* Email address.  PLACEHOLDER */
   email: "info@example.com",

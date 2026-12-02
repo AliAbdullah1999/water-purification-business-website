@@ -1,12 +1,12 @@
 # Al-Shaoor Water Supply — Website
 
-A bilingual (English + Urdu) website for Al-Shaoor Water Supply, a bottled drinking water supplier in Rawalpindi and Islamabad. Visitors order through WhatsApp.
+A bilingual (English + Urdu) website for Al-Shaoor Water Supply, a bottled drinking water supplier in Rawalpindi and Islamabad. Visitors can order through WhatsApp or send a message through the PHP contact form.
 
-It is a plain static site: HTML, CSS and JavaScript. There is nothing to install and nothing to build.
+The pages use HTML, CSS and JavaScript; the contact form also requires PHP and Composer dependencies on the web host.
 
 ## View it on your computer
 
-Double-click `index.html`. It opens in your browser.
+Double-click `index.html` to preview the static pages. The PHP contact form only works when served by a PHP-enabled web server with SMTP configured.
 
 ## Pages
 
@@ -43,8 +43,8 @@ Search the files for the word `PLACEHOLDER` to find each one.
 
 In `assets/js/config.js`:
 
-- [ ] WhatsApp number (`whatsappNumber`)
-- [ ] Phone number (`phoneDisplay` and `phoneLink`)
+- [x] Phone number (`phoneDisplay` and `phoneLink`)
+- [x] WhatsApp number (`whatsappNumber`)
 - [ ] Email (`email`)
 - [ ] Address in English and Urdu (`address`)
 - [ ] Google Maps link (`mapUrl`)
@@ -78,7 +78,7 @@ Open the file in any text editor (Notepad works). Change only the text between q
 In `assets/js/config.js`:
 
 ```js
-whatsappNumber: "923000000000",
+whatsappNumber: "923333515910",
 ```
 
 Use the country code and number with digits only: no `+`, no spaces, no leading zero. For example, 0300-1234567 becomes `"923001234567"`. Every WhatsApp button on every page updates from this one line.
@@ -130,7 +130,7 @@ The brand colours are at the top of `assets/css/styles.css`, under `:root`.
 
 - **Language.** The `EN | اردو` switch changes all text and flips the layout to right-to-left for Urdu. The visitor's choice is remembered on every page. A link ending in `?lang=ur` opens a page directly in Urdu, which is useful for sharing.
 - **Ordering.** Each product has a quantity selector. "Order on WhatsApp" opens WhatsApp with the size and quantity already written in the message.
-- **Contact form.** The form opens WhatsApp with the visitor's name, phone and message filled in. It does not send email, so no server or form service is needed.
+- **Contact form.** The form sends the visitor's name, phone, email and message to the business email using SMTP. PHP, Composer dependencies and SMTP environment variables must be configured on the hosting server. WhatsApp order buttons continue to open WhatsApp.
 - **Delivery checker.** Visitors pick their area and see whether delivery is free there, with a button to order or to ask.
 - **Search engines.** Every page includes LocalBusiness structured data built from `config.js`; the FAQ page also includes FAQ data.
 - **Phones.** On phones a bar stays at the bottom of the screen with two buttons: Call and Order on WhatsApp. On larger screens a floating WhatsApp button is shown instead.
@@ -139,9 +139,9 @@ The brand colours are at the top of `assets/css/styles.css`, under `:root`.
 
 ## Deploy
 
-Upload the whole folder as it is. Keep all the `.html` files and the `assets` folder together.
+Upload the whole folder, including `send-email.php`, `composer.json`, the `.html` files and the `assets` folder. Email requires a PHP-enabled hosting plan; static hosting providers such as Netlify, Vercel and Cloudflare Pages do not execute this PHP endpoint.
 
-### Netlify (easiest)
+### Netlify (static pages only)
 
 1. Sign in at https://app.netlify.com
 2. Go to **Sites** and drag this folder onto the page.
@@ -149,18 +149,30 @@ Upload the whole folder as it is. Keep all the `.html` files and the `assets` fo
 
 Netlify shows `404.html` automatically for missing pages.
 
-### Vercel
+### Vercel (static pages only)
 
 1. Put this folder in a GitHub repository.
 2. At https://vercel.com choose **Add New → Project** and import the repository.
 3. Leave every setting at its default (framework: "Other", no build command) and press **Deploy**.
 
-### Cloudflare Pages
+### Cloudflare Pages (static pages only)
 
 Choose **Workers & Pages → Create → Pages → Upload assets** and upload this folder.
 
+### SMTP contact form setup (PHP hosting)
+
+1. Install the Composer dependency in the site directory by running `composer install --no-dev --optimize-autoloader`. This creates `vendor/`, which is ignored by Git.
+2. Configure these environment variables in the hosting control panel or PHP-FPM/Apache environment:
+   - `SMTP_HOST`: your SMTP server hostname
+   - `SMTP_PORT`: usually `587` for STARTTLS or `465` for SSL
+   - `SMTP_USERNAME` and `SMTP_PASSWORD`: SMTP login credentials
+   - `SMTP_ENCRYPTION`: `tls` for port 587 or `ssl` for port 465
+   - `MAIL_FROM`: a sender address authorized by your SMTP provider
+   - `MAIL_TO`: the business inbox that should receive contact messages
+3. Ensure the hosting provider makes those variables available to PHP and that outbound SMTP is allowed. Test the form after deploying.
+
 ### Ordinary web hosting (cPanel)
 
-Upload all the files and the `assets` folder into `public_html` with the File Manager.
+Upload all the files and the `assets` folder into `public_html` with the File Manager. Install Composer dependencies on the host or upload the generated `vendor/` directory, then add the SMTP environment variables through your hosting control panel. If the host cannot set environment variables, configure them in its PHP-FPM/Apache environment rather than committing secrets to this repository.
 
 After deploying, put your real web address in `siteUrl` in `assets/js/config.js`, in `sitemap.xml` and in `robots.txt`, and upload those files again.

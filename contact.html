@@ -51,22 +51,30 @@
 
     <section class="section">
       <div class="container contact-grid">
-        <!-- The form opens WhatsApp with the message filled in. No server is needed. -->
+        <!-- Email delivery is handled by send-email.php using the site's SMTP settings. -->
         <form id="contact-form" class="card contact-form">
           <div class="field">
             <label for="f-name" data-i18n="contact.name">Name</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required>
+            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required>
           </div>
           <div class="field">
             <label for="f-phone" data-i18n="contact.phone">Phone</label>
-            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="40" required>
+          </div>
+          <div class="field">
+            <label for="f-email" data-i18n="contact.emailAddress">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" dir="ltr" maxlength="254" required>
           </div>
           <div class="field">
             <label for="f-message" data-i18n="contact.message">Message</label>
-            <textarea id="f-message" name="message" rows="4" required></textarea>
+            <textarea id="f-message" name="message" rows="4" maxlength="5000" required></textarea>
           </div>
-          <button class="btn btn-wa btn-lg btn-block" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span data-i18n="contact.submit">Send Message</span></button>
-          <p class="form-note" data-i18n="contact.note">Your message will open in WhatsApp, ready to send.</p>
+          <div hidden aria-hidden="true">
+            <label for="f-website">Leave this field empty</label>
+            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="btn btn-ghost btn-lg btn-block" type="submit"><span data-i18n="contact.submit">Send Email</span></button>
+          <p id="contact-status" class="form-note" aria-live="polite" data-i18n="contact.note">Your message will be sent to our email.</p>
         </form>
 
         <!-- Quick contact details: all values come from assets/js/config.js -->

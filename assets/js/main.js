@@ -665,17 +665,39 @@
     var areaSelect = $("#area-select");
     if (areaSelect) areaSelect.addEventListener("change", showAreaResult);
 
-    // Contact form: opens WhatsApp with the visitor's message (no server needed)
+    // Contact form: sends the visitor's message through the PHP SMTP endpoint.
     var form = $("#contact-form");
     if (form) {
-      form.addEventListener("submit", function (e) {
+      form.addEventListener("submit", async function (e) {
         e.preventDefault();
-        var message = fill(s("wa.form"), {
-          name: form.elements.name.value.trim(),
-          phone: form.elements.phone.value.trim(),
-          message: form.elements.message.value.trim()
-        });
-        window.open(waLink(message), "_blank", "noopener");
+        var status = $("#contact-status");
+        var submit = form.querySelector('button[type="submit"]');
+        submit.disabled = true;
+        status.textContent = s("contact.sending");
+        status.removeAttribute("data-error");
+
+        try {
+          var response = await fetch("send-email.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: form.elements.name.value.trim(),
+              phone: form.elements.phone.value.trim(),
+              email: form.elements.email.value.trim(),
+              website: form.elements.website.value.trim(),
+              message: form.elements.message.value.trim()
+            })
+          });
+          var result = await response.json();
+          if (!response.ok || !result.success) throw new Error("Contact form submission failed");
+          status.textContent = s("contact.success");
+          form.reset();
+        } catch (error) {
+          status.textContent = s("contact.error");
+          status.setAttribute("data-error", "true");
+        } finally {
+          submit.disabled = false;
+        }
       });
     }
   }

@@ -91,9 +91,13 @@ window.SITE_CONTENT = {
       "contact.sub": "WhatsApp is the fastest way to reach us.",
       "contact.name": "Name",
       "contact.phone": "Phone",
+      "contact.emailAddress": "Your email",
       "contact.message": "Message",
-      "contact.submit": "Send Message",
-      "contact.note": "Your message will open in WhatsApp, ready to send.",
+      "contact.submit": "Send Email",
+      "contact.note": "Your message will be sent to our email.",
+      "contact.sending": "Sending your message...",
+      "contact.success": "Thanks! Your message has been sent.",
+      "contact.error": "Sorry, your message could not be sent. Please try again or contact us by phone.",
       "contact.quick": "Quick Contact",
       "contact.whatsapp": "WhatsApp",
       "contact.email": "Email",
@@ -193,12 +197,11 @@ window.SITE_CONTENT = {
       "wa.bulk": "Hello Al-Shaoor Water Supply! I need water for my office / event. Please share the details for regular or bulk orders.",
       "wa.feedback": "Hello Al-Shaoor Water Supply! Here is my feedback: ",
 
-      /* Messages pre-filled in WhatsApp. {qty} {size} {area} {name} {phone} {message} are filled in automatically. */
+      /* Messages pre-filled in WhatsApp. {qty}, {size} and {area} are filled in automatically. */
       "wa.general": "Hello Al-Shaoor Water Supply! I would like to order drinking water.",
       "wa.order": "Hello Al-Shaoor Water Supply! I would like to order: {qty} x {size} bottle. Please confirm the price and delivery time.",
       "wa.areaYes": "Hello Al-Shaoor Water Supply! I would like to order water for delivery in {area}.",
-      "wa.areaAsk": "Hello Al-Shaoor Water Supply! Do you deliver to my area? My area is: ",
-      "wa.form": "Hello Al-Shaoor Water Supply!\nName: {name}\nPhone: {phone}\nMessage: {message}"
+      "wa.areaAsk": "Hello Al-Shaoor Water Supply! Do you deliver to my area? My area is: "
     },
 
     ur: {
@@ -273,9 +276,13 @@ window.SITE_CONTENT = {
       "contact.sub": "ہم سے رابطے کا سب سے تیز طریقہ واٹس ایپ ہے۔",
       "contact.name": "نام",
       "contact.phone": "فون",
+      "contact.emailAddress": "آپ کا ای میل",
       "contact.message": "پیغام",
-      "contact.submit": "پیغام بھیجیں",
-      "contact.note": "آپ کا پیغام واٹس ایپ میں کھل جائے گا، بس بھیج دیں۔",
+      "contact.submit": "ای میل بھیجیں",
+      "contact.note": "آپ کا پیغام ہمیں ای میل کے ذریعے بھیجا جائے گا۔",
+      "contact.sending": "آپ کا پیغام بھیجا جا رہا ہے...",
+      "contact.success": "شکریہ! آپ کا پیغام بھیج دیا گیا ہے۔",
+      "contact.error": "معذرت، آپ کا پیغام نہیں بھیجا جا سکا۔ دوبارہ کوشش کریں یا فون پر رابطہ کریں۔",
       "contact.quick": "فوری رابطہ",
       "contact.whatsapp": "واٹس ایپ",
       "contact.email": "ای میل",
@@ -378,8 +385,7 @@ window.SITE_CONTENT = {
       "wa.general": "السلام علیکم الشعور واٹر سپلائی! مجھے پینے کا پانی آرڈر کرنا ہے۔",
       "wa.order": "السلام علیکم الشعور واٹر سپلائی! مجھے یہ آرڈر کرنا ہے: {qty} عدد، {size} بوتل۔ براہِ کرم قیمت اور ڈیلیوری کا وقت بتا دیں۔",
       "wa.areaYes": "السلام علیکم الشعور واٹر سپلائی! مجھے {area} میں پانی منگوانا ہے۔",
-      "wa.areaAsk": "السلام علیکم الشعور واٹر سپلائی! کیا آپ میرے علاقے میں ڈیلیوری کرتے ہیں؟ میرا علاقہ: ",
-      "wa.form": "السلام علیکم الشعور واٹر سپلائی!\nنام: {name}\nفون: {phone}\nپیغام: {message}"
+      "wa.areaAsk": "السلام علیکم الشعور واٹر سپلائی! کیا آپ میرے علاقے میں ڈیلیوری کرتے ہیں؟ میرا علاقہ: "
     }
   },
 
@@ -634,13 +640,13 @@ window.SITE_CONTENT = {
      really handle customer details before going live.  PLACEHOLDER */
   privacy: [
     { h: { en: "Information we collect", ur: "ہم کون سی معلومات لیتے ہیں" },
-      p: { en: "When you order or contact us, we receive the details you choose to share: your name, phone number, delivery address and your message.", ur: "جب آپ آرڈر کرتے ہیں یا ہم سے رابطہ کرتے ہیں تو ہمیں وہی معلومات ملتی ہیں جو آپ خود دیتے ہیں: آپ کا نام، فون نمبر، ڈیلیوری کا پتہ اور آپ کا پیغام۔" } },
+      p: { en: "When you order or contact us, we receive the details you choose to share, such as your name, phone number, email address, delivery address and message.", ur: "جب آپ آرڈر کرتے ہیں یا ہم سے رابطہ کرتے ہیں تو ہمیں آپ کی فراہم کردہ معلومات ملتی ہیں، جیسے نام، فون نمبر، ای میل، ڈیلیوری کا پتہ اور پیغام۔" } },
     { h: { en: "How we use it", ur: "ہم اسے کیسے استعمال کرتے ہیں" },
       p: { en: "We use these details only to confirm and deliver your orders, to answer your questions and to keep in touch about your deliveries.", ur: "ہم یہ معلومات صرف آپ کے آرڈر کی تصدیق اور ڈیلیوری، آپ کے سوالوں کے جواب اور ڈیلیوری سے متعلق رابطے کے لیے استعمال کرتے ہیں۔" } },
     { h: { en: "Sharing", ur: "معلومات کا اشتراک" },
-      p: { en: "We do not sell your information. It is shared only with our own delivery staff so that your order reaches you.", ur: "ہم آپ کی معلومات فروخت نہیں کرتے۔ یہ صرف ہمارے اپنے ڈیلیوری عملے کو دی جاتی ہیں تاکہ آپ کا آرڈر آپ تک پہنچ سکے۔" } },
-    { h: { en: "WhatsApp", ur: "واٹس ایپ" },
-      p: { en: "Orders and messages are sent through WhatsApp, which has its own privacy policy. The contact form on this website opens WhatsApp on your device; the website itself does not store your message.", ur: "آرڈر اور پیغامات واٹس ایپ کے ذریعے بھیجے جاتے ہیں، جس کی اپنی رازداری کی پالیسی ہے۔ اس ویب سائٹ کا رابطہ فارم آپ کے فون میں واٹس ایپ کھولتا ہے؛ ویب سائٹ خود آپ کا پیغام محفوظ نہیں کرتی۔" } },
+      p: { en: "We do not sell your information. Order details may be shared with our delivery staff, and contact messages are processed by our email provider so we can respond.", ur: "ہم آپ کی معلومات فروخت نہیں کرتے۔ آرڈر کی تفصیلات ہمارے ڈیلیوری عملے کے ساتھ اور رابطے کے پیغامات ہمارے ای میل فراہم کنندہ کے ساتھ جواب دینے کے لیے شیئر کیے جا سکتے ہیں۔" } },
+    { h: { en: "Contact form and WhatsApp", ur: "رابطہ فارم اور واٹس ایپ" },
+      p: { en: "Messages submitted through this website's contact form are sent to our business email using our email provider. The website does not store the submitted message. WhatsApp links open WhatsApp, which has its own privacy policy.", ur: "اس ویب سائٹ کے رابطہ فارم سے بھیجے گئے پیغامات ہمارے ای میل فراہم کنندہ کے ذریعے کاروباری ای میل پر بھیجے جاتے ہیں۔ ویب سائٹ بھیجے گئے پیغام کو محفوظ نہیں کرتی۔ واٹس ایپ کے لنکس واٹس ایپ کھولتے ہیں، جس کی اپنی رازداری کی پالیسی ہے۔" } },
     { h: { en: "This website", ur: "یہ ویب سائٹ" },
       p: { en: "This website does not use advertising or tracking cookies. It remembers your language choice on your own device, and loads its fonts from Google Fonts.", ur: "یہ ویب سائٹ اشتہاری یا ٹریکنگ کوکیز استعمال نہیں کرتی۔ یہ صرف آپ کی منتخب کردہ زبان آپ کے اپنے فون یا کمپیوٹر میں یاد رکھتی ہے، اور اپنے فونٹس گوگل فونٹس سے لیتی ہے۔" } },
     /* PHOTO CREDITS: required by the licence of the stock photos marked CC BY in assets/img/CREDITS.txt.
