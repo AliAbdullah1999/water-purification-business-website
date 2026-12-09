@@ -16,8 +16,8 @@ Double-click `index.html` to preview the static pages. The PHP contact form only
 | About | `about.html` | Yes |
 | Products | `products.html` | Yes |
 | Quality (purification process, storage tips, certificates) | `quality.html` | Footer only |
-| Delivery (area checker, area list, how it works) | `delivery.html` | Footer only |
-| Offices & Events (bulk and regular supply) | `business.html` | Footer only |
+| Delivery (area checker, area list, how it works) | `delivery.html` | Yes |
+| Offices & Events (bulk and regular supply) | `business.html` | Yes |
 | Clients (reviews) | `clients.html` | Footer only |
 | FAQ | `faq.html` | Footer only |
 | Contact | `contact.html` | Yes |
@@ -129,13 +129,13 @@ The brand colours are at the top of `assets/css/styles.css`, under `:root`.
 ## How the site works
 
 - **Language.** The `EN | اردو` switch changes all text and flips the layout to right-to-left for Urdu. The visitor's choice is remembered on every page. A link ending in `?lang=ur` opens a page directly in Urdu, which is useful for sharing.
-- **Ordering.** Each product has a quantity selector. "Order on WhatsApp" opens WhatsApp with the size and quantity already written in the message.
+- **Ordering.** Each bottle size has an "Add to order" button that turns into a quantity selector. Once anything is added, an order bar appears at the bottom of every page listing the bottles chosen; "Send order on WhatsApp" opens WhatsApp with the whole order (every size and quantity) already written in one message. The order is remembered while the visitor moves between pages and is forgotten when they close the tab. The wording of the message is in `content.js` under `wa.orderHead`, `wa.orderLine` and `wa.orderFoot`.
 - **Contact form.** The form sends the visitor's name, phone, email and message to the business email using SMTP. PHP, Composer dependencies and SMTP environment variables must be configured on the hosting server. WhatsApp order buttons continue to open WhatsApp.
 - **Delivery checker.** Visitors pick their area and see whether delivery is free there, with a button to order or to ask.
 - **Search engines.** Every page includes LocalBusiness structured data built from `config.js`; the FAQ page also includes FAQ data.
 - **Phones.** On phones a bar stays at the bottom of the screen with two buttons: Call and Order on WhatsApp. On larger screens a floating WhatsApp button is shown instead.
-- **Animations.** Sections fade in as the visitor scrolls, and the hero bottle and bubbles move gently. All motion is switched off for visitors whose device is set to reduce motion.
-- **Fonts.** English uses Inter for text and Plus Jakarta Sans for headings. Urdu uses Noto Nastaliq Urdu, which is only downloaded when a visitor switches to Urdu, to keep the first load fast on mobile data.
+- **Animations.** The dark banners have slowly moving layers (rings, specks of light, waves), headline words rise in one by one, photos unveil as the visitor scrolls, and a line of large words drifts across the home page (it repeats the `hero.tagline` text). All motion is switched off for visitors whose device is set to reduce motion.
+- **Fonts.** English uses Manrope for text and Instrument Serif for headings. Urdu uses Noto Nastaliq Urdu, which is only downloaded when a visitor switches to Urdu, to keep the first load fast on mobile data.
 
 ## Deploy
 

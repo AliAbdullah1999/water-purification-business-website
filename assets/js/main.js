@@ -10,10 +10,12 @@
         every page (so the menu only has to be changed in ONE place: the
         PAGES list just below)
      2. Language switching (EN <-> Urdu) including RTL layout
-     3. Builds WhatsApp order links
+     3. Builds WhatsApp order links, and the order bar that collects bottles
+        into one WhatsApp message
      4. Fills each page's lists (products, FAQ, reviews...) from content.js
      5. Delivery-area checker, contact form, mobile menu
      6. Adds structured data for search engines
+     7. Motion: scroll animations and the banner's moving layers
    ===================================================================== */
 (function () {
   "use strict";
@@ -34,8 +36,8 @@
     { id: "about",    file: "about.html",    label: "nav.about",    nav: true },
     { id: "products", file: "products.html", label: "nav.products", nav: true },
     { id: "quality",  file: "quality.html",  label: "nav.quality",  nav: false },
-    { id: "delivery", file: "delivery.html", label: "nav.delivery", nav: false },
-    { id: "business", file: "business.html", label: "nav.business", nav: false },
+    { id: "delivery", file: "delivery.html", label: "nav.delivery", nav: true },
+    { id: "business", file: "business.html", label: "nav.business", nav: true },
     { id: "clients",  file: "clients.html",  label: "nav.clients",  nav: false },
     { id: "faq",      file: "faq.html",      label: "nav.faq",      nav: false },
     { id: "contact",  file: "contact.html",  label: "nav.contact",  nav: true },
@@ -88,7 +90,7 @@
     '<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">' +
     // water gradient used by the bottle drawings
     '<defs><linearGradient id="g-water" x1="0" y1="0" x2="1" y2="1">' +
-      '<stop offset="0" stop-color="#F0F9FF"/><stop offset=".55" stop-color="#BAE6FD"/><stop offset="1" stop-color="#7DD3FC"/>' +
+      '<stop offset="0" stop-color="#F4FAFC"/><stop offset=".55" stop-color="#C4E4EF"/><stop offset="1" stop-color="#8CCBE0"/>' +
     '</linearGradient></defs>' +
     '<symbol id="i-user" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.500 20c1-3.500 4-5 7.500-5s6.500 1.500 7.500 5"/></symbol>' +
     '<symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path fill="currentColor" d="M9.2 7.6c-.3 0-.8.1-1.1.6-.4.6-.9 1.6-.3 3 .7 1.6 2.3 3.7 5 4.8 1.6.6 2.5.3 3.1-.2.5-.4.7-1.1.6-1.4l-1.9-1-.9.9c-1.2-.5-2.3-1.6-2.9-2.8l.8-.9-.9-2.6c-.2-.4-.9-.4-1.5-.4z"/></symbol>' +
@@ -184,6 +186,14 @@
       // Floating WhatsApp button: always visible, the easiest action on mobile
       '<a class="wa-float" data-wa="general" target="_blank" rel="noopener" href="contact.html" data-i18n-attr="aria-label:cta.whatsapp">' +
         WA_ICON + '<span data-i18n="cta.whatsapp"></span></a>' +
+      // Order bar: shown once the visitor adds a bottle; sends the whole order in one message
+      '<div id="order-bar" class="order-bar" role="region" data-i18n-attr="aria-label:cart.title" hidden>' +
+        '<div class="order-info"><span id="order-count" class="order-count" aria-hidden="true"></span>' +
+          '<div class="order-text"><strong data-i18n="cart.title"></strong><span id="order-summary" aria-live="polite"></span></div></div>' +
+        '<button id="order-clear" class="order-clear" type="button" data-i18n-attr="aria-label:cart.clear;title:cart.clear">&times;</button>' +
+        '<a id="order-send" class="btn btn-wa" target="_blank" rel="noopener" href="contact.html">' + WA_ICON +
+          '<span class="order-send-long" data-i18n="cart.send"></span><span class="order-send-short" data-i18n="cart.sendShort"></span></a>' +
+      "</div>" +
       // Phones get a bottom bar instead: Call + WhatsApp, always within thumb reach
       '<div class="mobile-bar">' +
         '<a class="mb-call" data-phone-link href="contact.html">' + icon("phone") + '<span data-i18n="cta.call"></span></a>' +
@@ -191,19 +201,23 @@
       "</div>";
 
     document.body.insertAdjacentHTML("afterbegin", SPRITE + header);
+    // pages that open with a dark banner get a light-coloured header until scrolled
+    document.body.classList.toggle("on-dark", !!$(".hero, .page-hero"));
+    // moving background layers of the dark banner: rising bubbles and three rolling waves
+    $$(".hero, .page-hero").forEach(function (el) {
+      el.insertAdjacentHTML("afterbegin", '<div class="fx" aria-hidden="true"><div class="bubbles">' +
+        new Array(9).join("<span></span>") + '</div><div class="waves"><span></span><span></span><span></span></div></div>');
+    });
+    document.body.insertAdjacentHTML("beforeend", '<div class="scroll-progress" aria-hidden="true"></div>');
     document.body.insertAdjacentHTML("beforeend", footer);
 
     // Reusable bands: any page can include them with an empty tag.
     //   <section data-band></section>       -> "Ready for fresh water?" call to action
     //   <section data-area-band></section>  -> delivery-area checker
     $$("[data-band]").forEach(function (el) {
-      // The footer's top strip now shows this call to action on every page, so the
-      // separate band is switched off. Delete the next line to bring the band back.
-      if (true) { el.hidden = true; return; }
-      el.className = "cta-band";
-      el.innerHTML = '<div class="container"><h2 data-i18n="band.title"></h2><p data-i18n="band.sub"></p>' +
-        '<div class="band-actions">' + waButton("cta.whatsapp", "general", "btn-lg") +
-        '<a class="btn btn-white btn-lg" href="contact.html" data-i18n="band.contact"></a></div></div>';
+      // The footer's top panel shows this call to action on every page, so the
+      // separate band stays switched off.
+      el.hidden = true;
     });
     $$("[data-area-band]").forEach(function (el) {
       el.className = "area-band";
@@ -245,8 +259,60 @@
   /* ---------- renderers ----------
      Each one fills an element if the current page has it, and does nothing otherwise. */
 
-  function orderLink(index, qty) {
-    return waLink(fill(s("wa.order"), { qty: qty, size: D.products[index].size[lang] }));
+  /* ---------- the order ----------
+     Visitors add bottles on any page; the order bar then sends the whole list
+     in one WhatsApp message. The order is kept until the browser tab is closed. */
+
+  var order = (function () {
+    var saved = [];
+    try { saved = JSON.parse(sessionStorage.getItem("order") || "[]") || []; } catch (e) { /* ignore */ }
+    return D.products.map(function (p, i) { return Math.min(99, Math.max(0, Math.floor(Number(saved[i]) || 0))); });
+  })();
+
+  function orderTotal() { return order.reduce(function (a, b) { return a + b; }, 0); }
+
+  function orderItems() {
+    return D.products.map(function (p, i) { return { qty: order[i], size: p.size[lang] }; })
+      .filter(function (it) { return it.qty > 0; });
+  }
+
+  function orderMessage() {
+    return s("wa.orderHead") + "\n" + orderItems().map(function (it) {
+      return "• " + fill(s("wa.orderLine"), it);
+    }).join("\n") + "\n" + s("wa.orderFoot");
+  }
+
+  function setQty(index, qty) {
+    order[index] = Math.min(99, Math.max(0, qty));
+    try { sessionStorage.setItem("order", JSON.stringify(order)); } catch (e) { /* private mode: ignore */ }
+    updateOrder();
+  }
+
+  // Bring the product cards, the order bar and the WhatsApp buttons in line with the order.
+  function updateOrder() {
+    var total = orderTotal();
+    $$(".product[data-product]").forEach(function (card) {
+      var qty = order[Number(card.getAttribute("data-product"))];
+      card.classList.toggle("in-order", qty > 0);
+      $("[data-add]", card).hidden = qty > 0;
+      $(".qty", card).hidden = qty === 0;
+      $("[data-qty]", card).textContent = qty;
+    });
+    $("#order-bar").hidden = total === 0;
+    var count = $("#order-count");
+    if (count.textContent !== String(total)) {   // restart the little jump each time the number changes
+      count.classList.remove("bump");
+      void count.offsetWidth;
+      count.classList.add("bump");
+    }
+    document.body.classList.toggle("has-order", total > 0);
+    $("#order-count").textContent = total;
+    $("#order-summary").textContent = orderItems().map(function (it) { return it.qty + " × " + it.size; })
+      .join(lang === "ur" ? "، " : ", ");
+    // with bottles in the order, every general "Order on WhatsApp" button sends that order
+    var href = waLink(total ? orderMessage() : s("wa.general"));
+    $("#order-send").href = href;
+    $$('[data-wa="general"]').forEach(function (a) { a.href = href; });
   }
 
   function renderProducts() {
@@ -254,22 +320,25 @@
     if (!grid) return;
     grid.innerHTML = D.products.map(function (p, i) {
       return '' +
-        '<article class="card product' + (p.featured ? " featured" : "") + '">' +
+        '<article class="product' + (p.featured ? " featured" : "") + '" data-product="' + i + '">' +
           (p.featured ? '<span class="ribbon">' + esc(s("products.popular")) + "</span>" : "") +
           '<div class="product-art" style="--scale:' + p.scale + '">' +
             // a real photo if one is set for this product in content.js, otherwise the drawing
             (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.size[lang]) + '" loading="lazy">' : bottleSVG(p.shape)) +
           "</div>" +
-          "<h3>" + esc(p.size[lang]) + "</h3>" +
-          '<p class="product-desc">' + esc(p.desc[lang]) + "</p>" +
-          '<span class="badge-free">' + icon("truck") + esc(s("products.free")) + "</span>" +
-          '<div class="qty" role="group" aria-label="' + esc(s("products.qty")) + '">' +
-            '<button type="button" data-step="-1" aria-label="' + esc(s("products.less")) + '">&minus;</button>' +
-            '<output data-qty aria-live="polite">1</output>' +
-            '<button type="button" data-step="1" aria-label="' + esc(s("products.more")) + '">+</button>' +
+          '<div class="product-body">' +
+            "<h3>" + esc(p.size[lang]) + "</h3>" +
+            '<p class="product-desc">' + esc(p.desc[lang]) + "</p>" +
+            '<span class="badge-free">' + icon("truck") + esc(s("products.free")) + "</span>" +
+            '<div class="product-action">' +
+              '<button class="btn btn-add btn-block" type="button" data-add>+ ' + esc(s("products.add")) + "</button>" +
+              '<div class="qty" role="group" aria-label="' + esc(s("products.qty") + ": " + p.size[lang]) + '" hidden>' +
+                '<button type="button" data-step="-1" aria-label="' + esc(s("products.less")) + '">&minus;</button>' +
+                '<output data-qty aria-live="polite">0</output>' +
+                '<button type="button" data-step="1" aria-label="' + esc(s("products.more")) + '">+</button>' +
+              "</div>" +
+            "</div>" +
           "</div>" +
-          '<a class="btn btn-wa btn-block" data-order="' + i + '" target="_blank" rel="noopener" href="' +
-            esc(orderLink(i, 1)) + '">' + WA_ICON + "<span>" + esc(s("products.order")) + "</span></a>" +
         "</article>";
     }).join("");
   }
@@ -289,7 +358,7 @@
     var el = $(selector);
     if (!el) return;
     el.innerHTML = list.map(function (st, i) {
-      return '<li class="step"><span class="step-num" aria-hidden="true">' + (i + 1) + "</span>" +
+      return '<li class="step"><span class="step-num" aria-hidden="true">' + (i < 9 ? "0" : "") + (i + 1) + "</span>" +
         "<div><h3>" + esc(st.title[lang]) + "</h3><p>" + esc(st.text[lang]) + "</p></div></li>";
     }).join("");
   }
@@ -330,6 +399,15 @@
     }).join("");
   }
 
+  // Line of large drifting words: <div class="marquee" data-marquee="TEXT KEY"></div>.
+  // The text is repeated many times, in two equal halves, so it loops without a seam.
+  function renderMarquee() {
+    $$("[data-marquee]").forEach(function (el) {
+      var item = "<span>" + esc(s(el.getAttribute("data-marquee"))) + "</span>";
+      el.innerHTML = '<div class="marquee-track">' + new Array(13).join(item) + "</div>";
+    });
+  }
+
   function renderTips() {
     var el = $("#tips-list");
     if (!el) return;
@@ -350,6 +428,12 @@
      Photos are optional. Each one is switched on by putting its file name in
      "images" (config.js). While a slot is empty the site shows its drawing. */
 
+  // A photo used as a CSS background needs its full address, because the
+  // stylesheet lives in a different folder from the pages.
+  function cssUrl(src) {
+    return 'url("' + new URL(src, document.baseURI).href + '")';
+  }
+
   function applyPhotos() {
     var I = C.images || {};
 
@@ -358,7 +442,7 @@
     if (heroBottle) {
       if (I.hero) {
         $(".hero-art").classList.add("has-photo");
-        heroBottle.innerHTML = '<img src="' + esc(I.hero) + '" alt="">';
+        heroBottle.innerHTML = '<img src="' + esc(I.hero) + '" alt="" fetchpriority="high">';
       } else {
         heroBottle.innerHTML = bottleSVG("can");
       }
@@ -381,11 +465,11 @@
       about.hidden = false;
     }
 
-    // Blue bands (call to action + delivery checker): photo texture behind the colour
+    // Footer call-to-action panel: photo behind the dark colour
     if (I.band) {
-      $$(".cta-band, .area-band").forEach(function (el) {
+      $$(".footer-cta").forEach(function (el) {
         el.classList.add("has-photo");
-        el.style.setProperty("--band", 'url("' + I.band + '")');
+        el.style.setProperty("--band", cssUrl(I.band));
       });
     }
 
@@ -393,7 +477,7 @@
     var banner = $(".page-hero");
     if (banner && I.banner) {
       banner.classList.add("has-photo");
-      banner.style.setProperty("--banner", 'url("' + I.banner + '")');
+      banner.style.setProperty("--banner", cssUrl(I.banner));
     }
   }
 
@@ -504,6 +588,15 @@
       });
     });
 
+    // Banner headline: wrap each word so the words can rise in one at a time
+    if (canAnimate) {
+      $$(".hero h1, .page-hero h1").forEach(function (h) {
+        h.innerHTML = h.textContent.trim().split(/\s+/).map(function (w, i) {
+          return '<span class="word" style="--i:' + i + '">' + esc(w) + "</span>";
+        }).join(" ");
+      });
+    }
+
     // Page title + description: "meta.<page>.title", or the home page's "meta.title".
     var titleKey = "meta." + PAGE + ".title", descKey = "meta." + PAGE + ".desc";
     document.title = D.strings.en[titleKey] ? s(titleKey) : s("meta.title");
@@ -523,12 +616,14 @@
     renderSteps("#process-steps", D.process);
     renderFaqs();
     renderTestimonials();
+    renderMarquee();
     renderTips();
     renderPrivacy();
     renderCertificates();
     renderGallery();
     renderAreas();
     applyConfig();
+    updateOrder();
     revealOnScroll();
 
     if (remember) {
@@ -592,8 +687,8 @@
      Elements fade up as they scroll into view. Skipped when the visitor's
      device asks for reduced motion, or the browser is too old. */
 
-  var REVEAL = ".section-head, .card, .gallery-item, .about-photo, .why-item, .step, .faq, .area-list li, .trust-strip, " +
-    ".two-col > div, .mission, .split-photo, .split-body, .photo-wide, .cta-band .container, .area-inner, .prose h2, .prose p";
+  var REVEAL = ".section-head, .marquee, .card, .product, .gallery-item, .about-photo, .why-item, .step, .faq, .area-list li, .trust-strip, " +
+    ".two-col > div, .mission, .split-photo, .split-body, .photo-wide, .area-inner, .prose h2, .prose p";
   var canAnimate = "IntersectionObserver" in window &&
     !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   var observer = canAnimate ? new IntersectionObserver(function (entries) {
@@ -614,6 +709,7 @@
       // stagger items that sit side by side
       var index = Array.prototype.indexOf.call(el.parentNode.children, el);
       el.style.transitionDelay = (index % 6) * 70 + "ms";
+      el.style.setProperty("--d", (index % 6) * 70 + "ms");   // the same delay, for the parts inside (icons, photos)
       el.classList.add("reveal");
       observer.observe(el);
     });
@@ -624,9 +720,37 @@
   function bindEvents() {
     // Header gets a solid background + shadow once the page is scrolled
     var header = $(".site-header");
-    function onScroll() { header.classList.toggle("scrolled", window.scrollY > 12); }
+    var banner = $(".hero, .page-hero");
+    var progress = $(".scroll-progress");
+    function onScroll() {
+      var y = window.scrollY;
+      header.classList.toggle("scrolled", y > 12);
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.setProperty("--progress", max > 0 ? Math.min(1, y / max) : 0);
+      // the banner's layers drift apart as the page scrolls
+      if (banner && canAnimate && y < 1400) banner.style.setProperty("--sy", y);
+    }
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
+
+    // The banner's layers lean towards the pointer, each by a different amount (see "motion layers" in styles.css)
+    if (banner && canAnimate && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      var target = { x: 0, y: 0 }, now = { x: 0, y: 0 }, moving = false;
+      var ease = function () {
+        now.x += (target.x - now.x) * 0.08;
+        now.y += (target.y - now.y) * 0.08;
+        banner.style.setProperty("--px", now.x.toFixed(3));
+        banner.style.setProperty("--py", now.y.toFixed(3));
+        moving = Math.abs(target.x - now.x) > 0.002 || Math.abs(target.y - now.y) > 0.002;
+        if (moving) requestAnimationFrame(ease);
+      };
+      var aim = function (x, y) { target.x = x; target.y = y; if (!moving) { moving = true; requestAnimationFrame(ease); } };
+      banner.addEventListener("pointermove", function (e) {
+        var r = banner.getBoundingClientRect();
+        aim((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1);
+      });
+      banner.addEventListener("pointerleave", function () { aim(0, 0); });
+    }
 
     // Language buttons
     $$("[data-lang]").forEach(function (btn) {
@@ -645,21 +769,29 @@
       toggle.setAttribute("aria-expanded", String(open));
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest("#site-nav, #menu-toggle")) closeMenu();
+    });
 
-    // Product quantity steppers (one listener for the whole grid)
+    // Product cards: "Add to order" and the quantity steppers (one listener for the whole grid)
     var grid = $("#product-grid");
     if (grid) {
       grid.addEventListener("click", function (e) {
-        var step = e.target.closest("[data-step]");
-        if (!step) return;
-        var card = step.closest(".product");
-        var out = $("[data-qty]", card);
-        var qty = Math.min(99, Math.max(1, Number(out.textContent) + Number(step.getAttribute("data-step"))));
-        out.textContent = qty;
-        var link = $("[data-order]", card);
-        link.href = orderLink(Number(link.getAttribute("data-order")), qty);
+        var btn = e.target.closest("[data-add], [data-step]");
+        if (!btn) return;
+        var card = btn.closest(".product");
+        var index = Number(card.getAttribute("data-product"));
+        setQty(index, btn.hasAttribute("data-add") ? 1 : order[index] + Number(btn.getAttribute("data-step")));
+        // the pressed button may have just been swapped out: keep the keyboard focus on the card
+        if (btn.hidden || btn.parentNode.hidden) {
+          $(order[index] > 0 ? '[data-step="1"]' : "[data-add]", card).focus();
+        }
       });
     }
+    $("#order-clear").addEventListener("click", function () {
+      order = order.map(function () { return 0; });
+      setQty(0, 0);
+    });
 
     // Delivery-area checker
     var areaSelect = $("#area-select");

@@ -66,7 +66,13 @@ window.SITE_CONTENT = {
       "products.qty": "Quantity",
       "products.less": "Decrease quantity",
       "products.more": "Increase quantity",
-      "products.order": "Order Now",
+      "products.add": "Add to order",
+
+      /* The order bar that appears once a bottle is added */
+      "cart.title": "Your order",
+      "cart.send": "Send order on WhatsApp",
+      "cart.sendShort": "Send order",
+      "cart.clear": "Clear order",
 
       "why.eyebrow": "Why Choose Us",
       "why.title": "Water your family can rely on",
@@ -197,9 +203,12 @@ window.SITE_CONTENT = {
       "wa.bulk": "Hello Al-Shaoor Water Supply! I need water for my office / event. Please share the details for regular or bulk orders.",
       "wa.feedback": "Hello Al-Shaoor Water Supply! Here is my feedback: ",
 
-      /* Messages pre-filled in WhatsApp. {qty}, {size} and {area} are filled in automatically. */
+      /* Messages pre-filled in WhatsApp. {qty}, {size} and {area} are filled in automatically.
+         An order is sent as: orderHead, then one orderLine per bottle size, then orderFoot. */
       "wa.general": "Hello Al-Shaoor Water Supply! I would like to order drinking water.",
-      "wa.order": "Hello Al-Shaoor Water Supply! I would like to order: {qty} x {size} bottle. Please confirm the price and delivery time.",
+      "wa.orderHead": "Hello Al-Shaoor Water Supply! I would like to order:",
+      "wa.orderLine": "{qty} x {size}",
+      "wa.orderFoot": "Please confirm the price and delivery time.",
       "wa.areaYes": "Hello Al-Shaoor Water Supply! I would like to order water for delivery in {area}.",
       "wa.areaAsk": "Hello Al-Shaoor Water Supply! Do you deliver to my area? My area is: "
     },
@@ -251,7 +260,12 @@ window.SITE_CONTENT = {
       "products.qty": "تعداد",
       "products.less": "تعداد کم کریں",
       "products.more": "تعداد بڑھائیں",
-      "products.order": "ابھی آرڈر کریں",
+      "products.add": "آرڈر میں شامل کریں",
+
+      "cart.title": "آپ کا آرڈر",
+      "cart.send": "واٹس ایپ پر آرڈر بھیجیں",
+      "cart.sendShort": "آرڈر بھیجیں",
+      "cart.clear": "آرڈر خالی کریں",
 
       "why.eyebrow": "ہمیں کیوں منتخب کریں",
       "why.title": "وہ پانی جس پر آپ کا گھرانہ بھروسا کر سکے",
@@ -383,7 +397,9 @@ window.SITE_CONTENT = {
       "wa.feedback": "السلام علیکم الشعور واٹر سپلائی! میری رائے یہ ہے: ",
 
       "wa.general": "السلام علیکم الشعور واٹر سپلائی! مجھے پینے کا پانی آرڈر کرنا ہے۔",
-      "wa.order": "السلام علیکم الشعور واٹر سپلائی! مجھے یہ آرڈر کرنا ہے: {qty} عدد، {size} بوتل۔ براہِ کرم قیمت اور ڈیلیوری کا وقت بتا دیں۔",
+      "wa.orderHead": "السلام علیکم الشعور واٹر سپلائی! مجھے یہ آرڈر کرنا ہے:",
+      "wa.orderLine": "{qty} عدد، {size}",
+      "wa.orderFoot": "براہِ کرم قیمت اور ڈیلیوری کا وقت بتا دیں۔",
       "wa.areaYes": "السلام علیکم الشعور واٹر سپلائی! مجھے {area} میں پانی منگوانا ہے۔",
       "wa.areaAsk": "السلام علیکم الشعور واٹر سپلائی! کیا آپ میرے علاقے میں ڈیلیوری کرتے ہیں؟ میرا علاقہ: "
     }
@@ -592,9 +608,9 @@ window.SITE_CONTENT = {
   /* Products + Delivery pages: how to order */
   orderSteps: [
     { title: { en: "Choose size and quantity", ur: "سائز اور تعداد چنیں" },
-      text: { en: "Pick the bottle size you need and how many.", ur: "اپنی ضرورت کے مطابق بوتل کا سائز اور تعداد منتخب کریں۔" } },
+      text: { en: "Tap “Add to order” on each bottle size you need and set how many.", ur: "جس سائز کی بوتل چاہیے اس پر ”آرڈر میں شامل کریں“ دبائیں اور تعداد چنیں۔" } },
     { title: { en: "Message us on WhatsApp", ur: "واٹس ایپ پر پیغام بھیجیں" },
-      text: { en: "Tap “Order on WhatsApp” and send the ready-made message with your address.", ur: "”واٹس ایپ پر آرڈر کریں“ دبائیں اور تیار پیغام اپنے پتے کے ساتھ بھیج دیں۔" } },
+      text: { en: "Tap “Send order on WhatsApp” and send the ready-made message with your address.", ur: "”واٹس ایپ پر آرڈر بھیجیں“ دبائیں اور تیار پیغام اپنے پتے کے ساتھ بھیج دیں۔" } },
     { title: { en: "We deliver to your door", ur: "ہم آپ کے دروازے تک پہنچاتے ہیں" },
       text: { en: "We confirm the price and time, then deliver to your doorstep — free.", ur: "ہم قیمت اور وقت کی تصدیق کرتے ہیں، پھر پانی آپ کی دہلیز تک مفت پہنچا دیتے ہیں۔" } }
   ],
