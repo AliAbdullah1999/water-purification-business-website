@@ -2,7 +2,7 @@
    Al-Shaoor Water Supply — BUSINESS DETAILS
    ---------------------------------------------------------------------
    This is the ONLY file you need to edit to change the WhatsApp number,
-   phone, email, address, opening hours and delivery areas.
+   phone, contact form key, address, opening hours and delivery areas.
 
    Everything marked  PLACEHOLDER  must be replaced before going live.
    Keep the quotation marks and commas exactly as they are.
@@ -21,8 +21,10 @@ window.SITE_CONFIG = {
   phoneDisplay: "+92 333 3515910",
   phoneLink: "+923333515910",
 
-  /* Email address.  PLACEHOLDER */
-  email: "info@example.com",
+  /* Contact form access key from https://web3forms.com (enter the inbox
+     that should receive messages; they email you the key). The key is safe
+     to publish: it only lets the form send to that inbox.  PLACEHOLDER */
+  formAccessKey: "57aae55b-0ec1-461e-bd7c-5bde23cf79a4",
 
   /* Physical address, in English and Urdu.  PLACEHOLDER */
   address: {

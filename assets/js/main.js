@@ -101,7 +101,6 @@
     '<symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v11H10l-5 4v-4H4zM8 9.500h8M8 12.500h5"/></symbol>' +
     '<symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21c4.500-4.800 7-8.300 7-11.500a7 7 0 0 0-14 0C5 12.700 7.500 16.200 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></symbol>' +
     '<symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l1.500 4.500-2.200 1.400a11 11 0 0 0 5.800 5.800l1.400-2.200L20 15v4a1.500 1.500 0 0 1-1.600 1.500C10.500 20 4 13.500 3.500 5.600A1.500 1.500 0 0 1 5 4z"/></symbol>' +
-    '<symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18v12H3zM3 7l9 6.500L21 7"/></symbol>' +
     '<symbol id="i-clock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.500V12l3 2"/></symbol>' +
     '<symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12.500l4.500 4.500L19 7.500"/></symbol>' +
     "</svg>";
@@ -173,7 +172,6 @@
           }).join("") +
           '<div class="footer-col footer-contact"><h3 data-i18n="contact.quick"></h3><ul>' +
             contactRow("phone", '<a data-phone-link href="contact.html"><bdi dir="ltr" data-phone-text></bdi></a>') +
-            contactRow("mail", '<a data-email-link href="contact.html"><bdi dir="ltr" data-email-text></bdi></a>') +
             contactRow("pin", "<span data-address></span>") +
             contactRow("clock", "<span data-hours></span>") +
           "</ul></div>" +
@@ -551,8 +549,6 @@
     $$("[data-wa]").forEach(function (a) { a.href = waLink(s("wa." + (a.getAttribute("data-wa") || "general"))); });
     $$("[data-phone-link]").forEach(function (a) { a.href = "tel:" + C.phoneLink; });
     $$("[data-phone-text]").forEach(function (el) { el.textContent = C.phoneDisplay; });
-    $$("[data-email-link]").forEach(function (a) { a.href = "mailto:" + C.email; });
-    $$("[data-email-text]").forEach(function (el) { el.textContent = C.email; });
     $$("[data-address]").forEach(function (el) { el.textContent = C.address[lang]; });
     $$("[data-hours]").forEach(function (el) { el.textContent = C.hours[lang]; });
     $$("[data-map-link]").forEach(function (a) { a.href = C.mapUrl; });
@@ -659,7 +655,6 @@
       "description": D.strings.en["meta.desc"],
       "url": C.siteUrl,
       "telephone": C.phoneLink,
-      "email": C.email,
       "address": {
         "@type": "PostalAddress",
         "streetAddress": C.address.en,
@@ -797,7 +792,7 @@
     var areaSelect = $("#area-select");
     if (areaSelect) areaSelect.addEventListener("change", showAreaResult);
 
-    // Contact form: sends the visitor's message through the PHP SMTP endpoint.
+    // Contact form: static hosting cannot run PHP, so Web3Forms relays the message to the inbox behind formAccessKey in config.js.
     var form = $("#contact-form");
     if (form) {
       form.addEventListener("submit", async function (e) {
@@ -809,14 +804,16 @@
         status.removeAttribute("data-error");
 
         try {
-          var response = await fetch("send-email.php", {
+          var response = await fetch("https://api.web3forms.com/submit", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
             body: JSON.stringify({
+              access_key: C.formAccessKey,
+              subject: "Website contact form message",
               name: form.elements.name.value.trim(),
               phone: form.elements.phone.value.trim(),
               email: form.elements.email.value.trim(),
-              website: form.elements.website.value.trim(),
+              botcheck: form.elements.website.value.trim(),
               message: form.elements.message.value.trim()
             })
           });

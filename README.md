@@ -30,7 +30,7 @@ Double-click `index.html` to preview the static pages. The PHP contact form only
 
 | File | What it holds |
 |---|---|
-| `assets/js/config.js` | **Your business details**: WhatsApp, phone, email, address, hours, delivery areas, certificates |
+| `assets/js/config.js` | **Your business details**: WhatsApp, phone, contact form key, address, hours, delivery areas, certificates |
 | `assets/js/content.js` | **All text** in English and Urdu, plus products, FAQs, testimonials and the other lists |
 | `assets/js/main.js` | The shared header, menu and footer, and site behaviour (language switch, WhatsApp links) |
 | `assets/css/styles.css` | Colours and layout |
@@ -45,7 +45,7 @@ In `assets/js/config.js`:
 
 - [x] Phone number (`phoneDisplay` and `phoneLink`)
 - [x] WhatsApp number (`whatsappNumber`)
-- [ ] Email (`email`)
+- [ ] Contact form access key (`formAccessKey`)
 - [ ] Address in English and Urdu (`address`)
 - [ ] Google Maps link (`mapUrl`)
 - [ ] Delivery hours (`hours`)
@@ -83,7 +83,7 @@ whatsappNumber: "923333515910",
 
 Use the country code and number with digits only: no `+`, no spaces, no leading zero. For example, 0300-1234567 becomes `"923001234567"`. Every WhatsApp button on every page updates from this one line.
 
-### Phone, email, address
+### Phone, address
 
 Same file. `phoneDisplay` is what visitors see; `phoneLink` is what gets dialled, so write it as `+92...` with no spaces. The address has an English line (`en`) and an Urdu line (`ur`).
 
@@ -130,16 +130,16 @@ The brand colours are at the top of `assets/css/styles.css`, under `:root`.
 
 - **Language.** The `EN | اردو` switch changes all text and flips the layout to right-to-left for Urdu. The visitor's choice is remembered on every page. A link ending in `?lang=ur` opens a page directly in Urdu, which is useful for sharing.
 - **Ordering.** Each bottle size has an "Add to order" button that turns into a quantity selector. Once anything is added, an order bar appears at the bottom of every page listing the bottles chosen; "Send order on WhatsApp" opens WhatsApp with the whole order (every size and quantity) already written in one message. The order is remembered while the visitor moves between pages and is forgotten when they close the tab. The wording of the message is in `content.js` under `wa.orderHead`, `wa.orderLine` and `wa.orderFoot`.
-- **Contact form.** The form sends the visitor's name, phone, email and message to the business email using SMTP. PHP, Composer dependencies and SMTP environment variables must be configured on the hosting server. WhatsApp order buttons continue to open WhatsApp.
+- **Contact form.** The form sends the visitor's name, phone, email and message through Web3Forms (web3forms.com), so it works on static hosting such as GitHub Pages. Get a free access key at web3forms.com by entering the inbox that should receive messages, then paste it into `formAccessKey` in `assets/js/config.js`. The receiving email address never appears in the site's code. WhatsApp order buttons continue to open WhatsApp.
 - **Delivery checker.** Visitors pick their area and see whether delivery is free there, with a button to order or to ask.
 - **Search engines.** Every page includes LocalBusiness structured data built from `config.js`; the FAQ page also includes FAQ data.
-- **Phones.** On phones a bar stays at the bottom of the screen with two buttons: Call and Order on WhatsApp. On larger screens a floating WhatsApp button is shown instead.
+- **Phones.** On phones a bar stays at the bottom of the screen with two buttons: Call and Order on WhatsApp. Tablets show a floating WhatsApp button instead, and desktop screens have the button in the header.
 - **Animations.** The dark banners have slowly moving layers (rings, specks of light, waves), headline words rise in one by one, photos unveil as the visitor scrolls, and a line of large words drifts across the home page (it repeats the `hero.tagline` text). All motion is switched off for visitors whose device is set to reduce motion.
 - **Fonts.** English uses Manrope for text and Instrument Serif for headings. Urdu uses Noto Nastaliq Urdu, which is only downloaded when a visitor switches to Urdu, to keep the first load fast on mobile data.
 
 ## Deploy
 
-Upload the whole folder, including `send-email.php`, `composer.json`, the `.html` files and the `assets` folder. Email requires a PHP-enabled hosting plan; static hosting providers such as Netlify, Vercel and Cloudflare Pages do not execute this PHP endpoint.
+Upload the whole folder: the `.html` files and the `assets` folder. Any static host works, including GitHub Pages, Netlify, Vercel and Cloudflare Pages.
 
 ### Netlify (static pages only)
 
