@@ -18,13 +18,19 @@ Double-click `index.html` to preview the static pages. The PHP contact form only
 | Quality (purification process, storage tips, certificates) | `quality.html` | Footer only |
 | Delivery (area checker, area list, how it works) | `delivery.html` | Yes |
 | Offices & Events (bulk and regular supply) | `business.html` | Yes |
+| Booking (delivery booking form) | `booking.html` | Yes |
+| Become a Distributor (registration form) | `distributor.html` | Footer only |
 | Clients (reviews) | `clients.html` | Footer only |
 | FAQ | `faq.html` | Footer only |
 | Contact | `contact.html` | Yes |
 | Privacy Policy | `privacy.html` | Footer only |
+| Terms & Conditions | `terms.html` | Footer only |
+| Refund & Cancellation Policy | `refund.html` | Footer only |
+| Security | `security.html` | Footer only |
+| Disclaimer | `disclaimer.html` | Footer only |
 | Page not found | `404.html` | No |
 
-`sitemap.xml` and `robots.txt` help search engines find the pages.
+`sitemap.xml` and `robots.txt` help search engines find the pages. `site.webmanifest` and the icons in `assets/img/` give the site its name and icon when saved to a phone. `_headers` holds security headers for hosts that support it (Netlify, Cloudflare Pages); GitHub Pages ignores it. `.well-known/security.txt` tells researchers how to report a problem, and `.nojekyll` makes GitHub Pages publish that folder.
 
 ## Other files
 
@@ -46,6 +52,7 @@ In `assets/js/config.js`:
 - [x] Phone number (`phoneDisplay` and `phoneLink`)
 - [x] WhatsApp number (`whatsappNumber`)
 - [ ] Contact form access key (`formAccessKey`)
+- [ ] Social media links (`social`) — replace each with your own page, or empty the line to hide that icon
 - [ ] Address in English and Urdu (`address`)
 - [ ] Google Maps link (`mapUrl`)
 - [ ] Delivery hours (`hours`)
@@ -57,11 +64,12 @@ In `assets/js/content.js`:
 - [ ] Testimonials — the three reviews are samples and show a visible "Sample review" label. Replace them with real customer reviews, then delete the `sample: true` line from each.
 - [ ] Purification steps (`process`) — written in general terms. Edit them to match what your plant really does.
 - [ ] Privacy policy (`privacy`) — a simple template. Read it and make sure it is true for your business.
+- [ ] Terms, refund policy, security page and disclaimer (`terms`, `refund`, `security`, `disclaimer`) — templates, not legal advice. Check every promise in them (especially refunds and cancellations) against how you really work, and have a lawyer review them if you can.
 - [ ] Values and "Offices & Events" wording (`values`, `segments`) — check that every promise (for example "no hidden charges", scheduled deliveries) is one you keep.
 
 In `sitemap.xml` and `robots.txt`:
 
-- [ ] Replace `https://www.example.com` with your real web address.
+- [ ] The web address is set to `https://aliabdullah1999.github.io/water-purification-business-website/`. If you move to your own domain, replace it everywhere: `siteUrl` in `config.js`, `robots.txt`, `sitemap.xml`, `.well-known/security.txt` and the `canonical`, `og:url` and `og:image` lines near the top of every `.html` file.
 
 In `assets/js/main.js`:
 
@@ -131,6 +139,7 @@ The brand colours are at the top of `assets/css/styles.css`, under `:root`.
 - **Language.** The `EN | اردو` switch changes all text and flips the layout to right-to-left for Urdu. The visitor's choice is remembered on every page. A link ending in `?lang=ur` opens a page directly in Urdu, which is useful for sharing.
 - **Ordering.** Each bottle size has an "Add to order" button that turns into a quantity selector. Once anything is added, an order bar appears at the bottom of every page listing the bottles chosen; "Send order on WhatsApp" opens WhatsApp with the whole order (every size and quantity) already written in one message. The order is remembered while the visitor moves between pages and is forgotten when they close the tab. The wording of the message is in `content.js` under `wa.orderHead`, `wa.orderLine` and `wa.orderFoot`.
 - **Contact form.** The form sends the visitor's name, phone, email and message through Web3Forms (web3forms.com), so it works on static hosting such as GitHub Pages. Get a free access key at web3forms.com by entering the inbox that should receive messages, then paste it into `formAccessKey` in `assets/js/config.js`. The receiving email address never appears in the site's code. WhatsApp order buttons continue to open WhatsApp.
+- **Booking and distributor forms.** `booking.html` takes a delivery booking (bottle size, quantity, area, address, date, time slot, how often) and `distributor.html` takes a distributor application. Both arrive as emails through the same Web3Forms key as the contact form; nothing is stored on the website, so you confirm each booking yourself by phone or WhatsApp. Bottle sizes and areas in the forms come from `content.js` and `config.js`; the time slots are the `booking.slot` lines in `content.js`.
 - **Delivery checker.** Visitors pick their area and see whether delivery is free there, with a button to order or to ask.
 - **Search engines.** Every page includes LocalBusiness structured data built from `config.js`; the FAQ page also includes FAQ data.
 - **Phones.** On phones a bar stays at the bottom of the screen with two buttons: Call and Order on WhatsApp. Tablets show a floating WhatsApp button instead, and desktop screens have the button in the header.

@@ -13,7 +13,7 @@
      3. Builds WhatsApp order links, and the order bar that collects bottles
         into one WhatsApp message
      4. Fills each page's lists (products, FAQ, reviews...) from content.js
-     5. Delivery-area checker, contact form, mobile menu
+     5. Delivery-area checker, forms (contact, booking, distributor), mobile menu
      6. Adds structured data for search engines
      7. Motion: scroll animations and the banner's moving layers
    ===================================================================== */
@@ -38,10 +38,16 @@
     { id: "quality",  file: "quality.html",  label: "nav.quality",  nav: false },
     { id: "delivery", file: "delivery.html", label: "nav.delivery", nav: true },
     { id: "business", file: "business.html", label: "nav.business", nav: true },
+    { id: "booking",  file: "booking.html",  label: "nav.booking",  nav: true },
+    { id: "distributor", file: "distributor.html", label: "nav.distributor", nav: false },
     { id: "clients",  file: "clients.html",  label: "nav.clients",  nav: false },
     { id: "faq",      file: "faq.html",      label: "nav.faq",      nav: false },
     { id: "contact",  file: "contact.html",  label: "nav.contact",  nav: true },
-    { id: "privacy",  file: "privacy.html",  label: "nav.privacy",  nav: false }
+    { id: "privacy",  file: "privacy.html",  label: "nav.privacy",  nav: false },
+    { id: "terms",    file: "terms.html",    label: "nav.terms",    nav: false },
+    { id: "refund",   file: "refund.html",   label: "nav.refund",   nav: false },
+    { id: "security", file: "security.html", label: "nav.security", nav: false },
+    { id: "disclaimer", file: "disclaimer.html", label: "nav.disclaimer", nav: false }
   ];
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
@@ -102,6 +108,11 @@
     '<symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21c4.500-4.800 7-8.300 7-11.500a7 7 0 0 0-14 0C5 12.700 7.500 16.200 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></symbol>' +
     '<symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l1.500 4.500-2.200 1.400a11 11 0 0 0 5.800 5.800l1.400-2.200L20 15v4a1.500 1.500 0 0 1-1.600 1.500C10.500 20 4 13.500 3.500 5.600A1.500 1.500 0 0 1 5 4z"/></symbol>' +
     '<symbol id="i-clock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.500V12l3 2"/></symbol>' +
+    // social media
+    '<symbol id="i-facebook" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 3.5h-2.3A3.7 3.7 0 0 0 9.5 7.2V10H7v3.5h2.5v7h3.5v-7h2.6l.6-3.500H13V7.600c0-.6.400-1.100 1.100-1.100h1.400z"/></g></symbol>' +
+    '<symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.200" cy="6.800" r="1.100" fill="currentColor"/></symbol>' +
+    '<symbol id="i-tiktok" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.500 3.500v11a3.500 3.500 0 1 1-3.500-3.500M13.500 3.500c.300 2.700 2.200 4.600 5 4.900"/></g></symbol>' +
+    '<symbol id="i-youtube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="5.500" width="19" height="13" rx="4"/></g><path fill="currentColor" d="M10 9.200v5.600l5-2.800z"/></symbol>' +
     '<symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12.500l4.500 4.500L19 7.500"/></symbol>' +
     "</svg>";
 
@@ -141,12 +152,12 @@
     // FOOTER LAYOUT
     //   top strip : short call to action + WhatsApp button
     //   columns   : brand | Company | Products & Service | Help | contact details
-    //   bottom bar: copyright + privacy link
+    //   bottom bar: copyright + legal pages (privacy, terms, refund, security, disclaimer)
     // To move a page to another column, move its id between the lists below.
     var FOOTER_GROUPS = [
       { title: "footer.company",  pages: ["about", "quality", "clients"] },
-      { title: "footer.services", pages: ["products", "delivery", "business"] },
-      { title: "footer.help",     pages: ["faq", "contact", "privacy"] }
+      { title: "footer.services", pages: ["products", "booking", "delivery", "business", "distributor"] },
+      { title: "footer.help",     pages: ["faq", "contact", "security"] }
     ];
     var linkFor = function (id) {
       var p = PAGES.filter(function (x) { return x.id === id; })[0];
@@ -157,6 +168,15 @@
       return '<li><span class="footer-icon">' + icon(iconName) + "</span><span>" + inner + "</span></li>";
     };
 
+    // Social icons: WhatsApp always, the rest only when a link is set in "social" (config.js)
+    var SOCIAL = { facebook: "Facebook", instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube" };
+    var links = C.social || {};
+    var social = '<ul class="social">' +
+      '<li><a data-wa="general" target="_blank" rel="noopener" href="contact.html" aria-label="WhatsApp">' + WA_ICON + "</a></li>" +
+      Object.keys(SOCIAL).filter(function (n) { return links[n]; }).map(function (n) {
+        return '<li><a href="' + esc(links[n]) + '" target="_blank" rel="noopener" aria-label="' + SOCIAL[n] + '">' + icon(n) + "</a></li>";
+      }).join("") + "</ul>";
+
     var footer =
       '<footer class="site-footer">' +
         '<div class="container footer-cta">' +
@@ -165,7 +185,7 @@
             '<a class="btn btn-white btn-lg" href="contact.html" data-i18n="band.contact"></a></div>' +
         "</div>" +
         '<div class="container footer-grid">' +
-          '<div class="footer-brand">' + logo("logo-light") + '<p data-i18n="footer.about"></p></div>' +
+          '<div class="footer-brand">' + logo("logo-light") + '<p data-i18n="footer.about"></p>' + social + "</div>" +
           FOOTER_GROUPS.map(function (g) {
             return '<nav class="footer-col" data-i18n-attr="aria-label:' + g.title + '"><h3 data-i18n="' + g.title + '"></h3><ul>' +
               g.pages.map(linkFor).join("") + "</ul></nav>";
@@ -178,7 +198,8 @@
         "</div>" +
         '<div class="container footer-bottom">' +
           '<p>&copy; ' + new Date().getFullYear() + ' <span dir="ltr">Al-Shaoor Water Supply</span>. <span data-i18n="footer.rights"></span></p>' +
-          '<p><a href="privacy.html" data-i18n="nav.privacy"></a></p>' +
+          // legal pages: listed along the bottom bar
+          '<ul class="footer-legal">' + ["privacy", "terms", "refund", "security", "disclaimer"].map(linkFor).join("") + "</ul>" +
         "</div>" +
       "</footer>" +
       // Floating WhatsApp button: always visible, the easiest action on mobile
@@ -414,12 +435,13 @@
     }).join("");
   }
 
-  function renderPrivacy() {
-    var el = $("#privacy-body");
-    if (!el) return;
-    el.innerHTML = D.privacy.map(function (sec) {
-      return "<h2>" + esc(sec.h[lang]) + "</h2><p>" + esc(sec.p[lang]) + "</p>";
-    }).join("");
+  // Legal pages: <div data-prose="terms"> is filled from the list of that name in content.js.
+  function renderProse() {
+    $$("[data-prose]").forEach(function (el) {
+      el.innerHTML = D[el.getAttribute("data-prose")].map(function (sec) {
+        return "<h2>" + esc(sec.h[lang]) + "</h2><p>" + esc(sec.p[lang]) + "</p>";
+      }).join("");
+    });
   }
 
   /* ---------- real photos ----------
@@ -522,6 +544,20 @@
     $("#area-result").hidden = true;
   }
 
+  // Form dropdowns filled from the lists: <select data-options="products"> or "areas".
+  // The value sent is always the English name, so the email reads the same in both languages.
+  function renderFormOptions() {
+    $$("select[data-options]").forEach(function (sel) {
+      var keep = sel.value;
+      var areas = sel.getAttribute("data-options") === "areas";
+      var list = areas ? C.deliveryAreas : D.products.map(function (p) { return p.size; });
+      sel.innerHTML = '<option value="">' + esc(s("form.choose")) + "</option>" +
+        list.map(function (o) { return '<option value="' + esc(o.en) + '">' + esc(o[lang]) + "</option>"; }).join("") +
+        (areas ? '<option value="Other">' + esc(s("area.other")) + "</option>" : "");
+      sel.value = keep;
+    });
+  }
+
   function showAreaResult() {
     var value = $("#area-select").value;
     var box = $("#area-result");
@@ -614,10 +650,11 @@
     renderTestimonials();
     renderMarquee();
     renderTips();
-    renderPrivacy();
+    renderProse();
     renderCertificates();
     renderGallery();
     renderAreas();
+    renderFormOptions();
     applyConfig();
     updateOrder();
     revealOnScroll();
@@ -653,7 +690,9 @@
       "@type": "LocalBusiness",
       "name": "Al-Shaoor Water Supply",
       "description": D.strings.en["meta.desc"],
+      "@id": C.siteUrl + "#business",
       "url": C.siteUrl,
+      "image": C.siteUrl + "assets/img/hero.jpg",
       "telephone": C.phoneLink,
       "address": {
         "@type": "PostalAddress",
@@ -667,6 +706,18 @@
         { "@type": "City", "name": "Islamabad" }
       ]
     });
+    // Inner pages: "Home > This page" trail for search results
+    var here = PAGES.filter(function (p) { return p.id === PAGE; })[0];
+    if (here && PAGE !== "home") {
+      addJsonLd({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": D.strings.en["nav.home"], "item": C.siteUrl },
+          { "@type": "ListItem", "position": 2, "name": D.strings.en[here.label], "item": C.siteUrl + here.file }
+        ]
+      });
+    }
     if (PAGE === "faq") {
       addJsonLd({
         "@context": "https://schema.org",
@@ -792,13 +843,21 @@
     var areaSelect = $("#area-select");
     if (areaSelect) areaSelect.addEventListener("change", showAreaResult);
 
-    // Contact form: static hosting cannot run PHP, so Web3Forms relays the message to the inbox behind formAccessKey in config.js.
-    var form = $("#contact-form");
-    if (form) {
+    // Forms (contact, booking, distributor): static hosting cannot run PHP, so Web3Forms
+    // relays every <form data-form> to the inbox behind formAccessKey in config.js.
+    $$('input[type="date"]').forEach(function (el) {
+      var d = new Date();   // bookings cannot be made for a past day
+      el.min = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+    });
+    $$("form[data-form]").forEach(function (form) {
       form.addEventListener("submit", async function (e) {
         e.preventDefault();
-        var status = $("#contact-status");
-        var submit = form.querySelector('button[type="submit"]');
+        var status = $(".form-note", form);
+        var submit = $('button[type="submit"]', form);
+        var data = { access_key: C.formAccessKey, subject: form.getAttribute("data-subject") };
+        new FormData(form).forEach(function (value, key) {
+          data[key === "website" ? "botcheck" : key] = String(value).trim();   // "website" is the hidden spam trap
+        });
         submit.disabled = true;
         status.textContent = s("contact.sending");
         status.removeAttribute("data-error");
@@ -807,19 +866,11 @@
           var response = await fetch("https://api.web3forms.com/submit", {
             method: "POST",
             headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify({
-              access_key: C.formAccessKey,
-              subject: "Website contact form message",
-              name: form.elements.name.value.trim(),
-              phone: form.elements.phone.value.trim(),
-              email: form.elements.email.value.trim(),
-              botcheck: form.elements.website.value.trim(),
-              message: form.elements.message.value.trim()
-            })
+            body: JSON.stringify(data)
           });
           var result = await response.json();
-          if (!response.ok || !result.success) throw new Error("Contact form submission failed");
-          status.textContent = s("contact.success");
+          if (!response.ok || !result.success) throw new Error("Form submission failed");
+          status.textContent = s(form.getAttribute("data-success") || "contact.success");
           form.reset();
         } catch (error) {
           status.textContent = s("contact.error");
@@ -828,7 +879,7 @@
           submit.disabled = false;
         }
       });
-    }
+    });
   }
 
   /* ---------- start ---------- */

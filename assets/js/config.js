@@ -26,6 +26,16 @@ window.SITE_CONFIG = {
      to publish: it only lets the form send to that inbox.  PLACEHOLDER */
   formAccessKey: "57aae55b-0ec1-461e-bd7c-5bde23cf79a4",
 
+  /* Social media pages, shown as icons in the footer.  PLACEHOLDER
+     Replace each link with the address of YOUR page. Leave a line empty ( "" )
+     to hide that icon. The WhatsApp icon always shows and uses whatsappNumber. */
+  social: {
+    facebook:  "https://www.facebook.com/",
+    instagram: "https://www.instagram.com/",
+    tiktok:    "https://www.tiktok.com/",
+    youtube:   "https://www.youtube.com/"
+  },
+
   /* Physical address, in English and Urdu.  PLACEHOLDER */
   address: {
     en: "[Your street address], Rawalpindi, Pakistan",
@@ -42,8 +52,9 @@ window.SITE_CONFIG = {
     ur: "پیر تا ہفتہ، صبح 9 بجے سے شام 7 بجے تک"
   },
 
-  /* Your website address once it is live (used for search engines).  PLACEHOLDER */
-  siteUrl: "https://www.example.com/",
+  /* Your website address (used for search engines). If it changes, also update
+     robots.txt, sitemap.xml and the canonical / og:url lines in each page. */
+  siteUrl: "https://aliabdullah1999.github.io/water-purification-business-website/",
 
   /* REAL PHOTOS.  OPTIONAL
      Save each photo in the assets/img/ folder, then write its file name here.

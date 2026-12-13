@@ -1,5 +1,8 @@
-# PLACEHOLDER: replace https://www.example.com with your real web address
+# Search engines may read every page.
+# Note: crawlers only read robots.txt from the root of a domain. On the
+# github.io project address this file is not at the root, so it takes effect
+# once the site is on its own domain.
 User-agent: *
 Allow: /
 
-Sitemap: https://www.example.com/sitemap.xml
+Sitemap: https://aliabdullah1999.github.io/water-purification-business-website/sitemap.xml

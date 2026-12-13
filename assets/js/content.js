@@ -199,6 +199,70 @@ window.SITE_CONTENT = {
       "notfound.sub": "The page you are looking for does not exist or has moved.",
       "notfound.home": "Back to Home",
 
+      /* ---------- legal pages ---------- */
+      "footer.legal": "Legal",
+      "nav.terms": "Terms & Conditions",
+      "nav.refund": "Refund & Cancellation",
+      "nav.security": "Security",
+      "nav.disclaimer": "Disclaimer",
+      "meta.terms.title": "Terms & Conditions | Al-Shaoor Water Supply",
+      "meta.terms.desc": "The terms that apply when you use this website or order water from Al-Shaoor Water Supply.",
+      "meta.refund.title": "Refund & Cancellation Policy | Al-Shaoor Water Supply",
+      "meta.refund.desc": "How to cancel an order and what we do if a bottle arrives damaged or you are not satisfied.",
+      "meta.security.title": "Security | Al-Shaoor Water Supply",
+      "meta.security.desc": "How Al-Shaoor Water Supply keeps this website and the details you send us safe.",
+      "meta.disclaimer.title": "Disclaimer | Al-Shaoor Water Supply",
+      "meta.disclaimer.desc": "General notes about the information, photos and links on the Al-Shaoor Water Supply website.",
+
+      /* ---------- booking + distributor pages ---------- */
+      "nav.booking": "Booking",
+      "nav.distributor": "Become a Distributor",
+      "meta.booking.title": "Book a Water Delivery | Al-Shaoor Water Supply",
+      "meta.booking.desc": "Book bottled water delivery in Rawalpindi and Islamabad. Choose your bottle size, quantity, day and time slot.",
+      "meta.distributor.title": "Become a Distributor | Al-Shaoor Water Supply",
+      "meta.distributor.desc": "Register as an Al-Shaoor Water Supply distributor and sell our bottled water in your area.",
+
+      "form.choose": "Choose…",
+      "form.emailOptional": "Your email (optional)",
+
+      "booking.eyebrow": "Booking",
+      "booking.title": "Book a water delivery",
+      "booking.sub": "Choose your bottles, day and time. We confirm every booking by phone or WhatsApp.",
+      "booking.size": "Bottle size",
+      "booking.qty": "Number of bottles",
+      "booking.area": "Area",
+      "booking.address": "Delivery address",
+      "booking.date": "Delivery date",
+      "booking.slot": "Time slot",
+      "booking.slot1": "Morning (9 am – 12 pm)",
+      "booking.slot2": "Afternoon (12 pm – 4 pm)",
+      "booking.slot3": "Evening (4 pm – 7 pm)",
+      "booking.repeat": "How often",
+      "booking.repeat1": "One time only",
+      "booking.repeat2": "Every week",
+      "booking.repeat3": "Every two weeks",
+      "booking.repeat4": "Every month",
+      "booking.notes": "Notes (optional)",
+      "booking.submit": "Book delivery",
+      "booking.note": "We will confirm your booking and the price before delivery.",
+      "booking.success": "Thanks! We received your booking and will confirm it by phone or WhatsApp.",
+
+      "dist.eyebrow": "Distributors",
+      "dist.title": "Become an Al-Shaoor distributor",
+      "dist.sub": "Sell our bottled water in your area. Fill in the form and our team will contact you.",
+      "dist.business": "Shop or business name",
+      "dist.city": "City and area",
+      "dist.type": "Type of business",
+      "dist.type1": "Shop or general store",
+      "dist.type2": "Existing water distributor",
+      "dist.type3": "New business",
+      "dist.type4": "Other",
+      "dist.volume": "Expected bottles per month",
+      "dist.message": "Tell us about your plans (optional)",
+      "dist.submit": "Send application",
+      "dist.note": "We review every application and reply by phone.",
+      "dist.success": "Thanks! We received your application and will contact you soon.",
+
       "wa.bulk": "Hello Al-Shaoor Water Supply! I need water for my office / event. Please share the details for regular or bulk orders.",
       "wa.feedback": "Hello Al-Shaoor Water Supply! Here is my feedback: ",
 
@@ -391,6 +455,70 @@ window.SITE_CONTENT = {
       "notfound.sub": "جو صفحہ آپ ڈھونڈ رہے ہیں وہ موجود نہیں یا کہیں اور منتقل ہو گیا ہے۔",
       "notfound.home": "ہوم پر واپس جائیں",
 
+      /* ---------- legal pages ---------- */
+      "footer.legal": "قانونی معلومات",
+      "nav.terms": "شرائط و ضوابط",
+      "nav.refund": "رقم کی واپسی اور منسوخی",
+      "nav.security": "سیکیورٹی",
+      "nav.disclaimer": "اعلانِ لاتعلقی",
+      "meta.terms.title": "شرائط و ضوابط | الشعور واٹر سپلائی",
+      "meta.terms.desc": "وہ شرائط جو اس ویب سائٹ کے استعمال اور الشعور واٹر سپلائی سے پانی منگوانے پر لاگو ہوتی ہیں۔",
+      "meta.refund.title": "رقم کی واپسی اور منسوخی کی پالیسی | الشعور واٹر سپلائی",
+      "meta.refund.desc": "آرڈر کیسے منسوخ کریں، اور اگر بوتل خراب پہنچے یا آپ مطمئن نہ ہوں تو ہم کیا کرتے ہیں۔",
+      "meta.security.title": "سیکیورٹی | الشعور واٹر سپلائی",
+      "meta.security.desc": "الشعور واٹر سپلائی اس ویب سائٹ اور آپ کی بھیجی ہوئی معلومات کو کیسے محفوظ رکھتی ہے۔",
+      "meta.disclaimer.title": "اعلانِ لاتعلقی | الشعور واٹر سپلائی",
+      "meta.disclaimer.desc": "الشعور واٹر سپلائی کی ویب سائٹ پر موجود معلومات، تصاویر اور لنکس سے متعلق عمومی وضاحت۔",
+
+      /* ---------- booking + distributor pages ---------- */
+      "nav.booking": "بکنگ",
+      "nav.distributor": "ڈسٹری بیوٹر بنیں",
+      "meta.booking.title": "پانی کی ڈیلیوری بک کریں | الشعور واٹر سپلائی",
+      "meta.booking.desc": "راولپنڈی اور اسلام آباد میں پانی کی ڈیلیوری بک کریں۔ بوتل کا سائز، تعداد، دن اور وقت خود چنیں۔",
+      "meta.distributor.title": "ڈسٹری بیوٹر بنیں | الشعور واٹر سپلائی",
+      "meta.distributor.desc": "الشعور واٹر سپلائی کے ڈسٹری بیوٹر کے طور پر رجسٹر ہوں اور اپنے علاقے میں ہمارا پانی فروخت کریں۔",
+
+      "form.choose": "منتخب کریں…",
+      "form.emailOptional": "آپ کا ای میل (اختیاری)",
+
+      "booking.eyebrow": "بکنگ",
+      "booking.title": "پانی کی ڈیلیوری بک کریں",
+      "booking.sub": "بوتلیں، دن اور وقت چنیں۔ ہم ہر بکنگ کی تصدیق فون یا واٹس ایپ پر کرتے ہیں۔",
+      "booking.size": "بوتل کا سائز",
+      "booking.qty": "بوتلوں کی تعداد",
+      "booking.area": "علاقہ",
+      "booking.address": "ڈیلیوری کا پتہ",
+      "booking.date": "ڈیلیوری کی تاریخ",
+      "booking.slot": "وقت",
+      "booking.slot1": "صبح (9 سے 12 بجے)",
+      "booking.slot2": "دوپہر (12 سے 4 بجے)",
+      "booking.slot3": "شام (4 سے 7 بجے)",
+      "booking.repeat": "کتنی بار",
+      "booking.repeat1": "صرف ایک بار",
+      "booking.repeat2": "ہر ہفتے",
+      "booking.repeat3": "ہر دو ہفتے بعد",
+      "booking.repeat4": "ہر مہینے",
+      "booking.notes": "مزید ہدایات (اختیاری)",
+      "booking.submit": "ڈیلیوری بک کریں",
+      "booking.note": "ہم ڈیلیوری سے پہلے آپ کی بکنگ اور قیمت کی تصدیق کریں گے۔",
+      "booking.success": "شکریہ! آپ کی بکنگ ہمیں مل گئی ہے۔ ہم فون یا واٹس ایپ پر اس کی تصدیق کریں گے۔",
+
+      "dist.eyebrow": "ڈسٹری بیوٹرز",
+      "dist.title": "الشعور کے ڈسٹری بیوٹر بنیں",
+      "dist.sub": "اپنے علاقے میں ہمارا پانی فروخت کریں۔ فارم بھریں، ہماری ٹیم آپ سے رابطہ کرے گی۔",
+      "dist.business": "دکان یا کاروبار کا نام",
+      "dist.city": "شہر اور علاقہ",
+      "dist.type": "کاروبار کی قسم",
+      "dist.type1": "دکان یا جنرل اسٹور",
+      "dist.type2": "پہلے سے پانی کے ڈسٹری بیوٹر",
+      "dist.type3": "نیا کاروبار",
+      "dist.type4": "دیگر",
+      "dist.volume": "ماہانہ متوقع بوتلیں",
+      "dist.message": "اپنے منصوبے کے بارے میں بتائیں (اختیاری)",
+      "dist.submit": "درخواست بھیجیں",
+      "dist.note": "ہم ہر درخواست کا جائزہ لیتے ہیں اور فون پر جواب دیتے ہیں۔",
+      "dist.success": "شکریہ! آپ کی درخواست ہمیں مل گئی ہے۔ ہم جلد آپ سے رابطہ کریں گے۔",
+
       "wa.bulk": "السلام علیکم الشعور واٹر سپلائی! مجھے اپنے دفتر / تقریب کے لیے پانی چاہیے۔ براہِ کرم باقاعدہ یا بڑے آرڈر کی تفصیل بتا دیں۔",
       "wa.feedback": "السلام علیکم الشعور واٹر سپلائی! میری رائے یہ ہے: ",
 
@@ -414,7 +542,7 @@ window.SITE_CONTENT = {
   products: [
     {
       shape: "small", scale: 0.55,
-      image: "",   // e.g. "assets/img/500ml.webp"
+      image: "assets/img/500ml.jpg",   // empty ( "" ) shows the drawing instead
       size: { en: "500 ml", ur: "500 ملی لیٹر" },
       desc: {
         en: "Handy bottle for school, travel, meetings and events.",
@@ -423,7 +551,7 @@ window.SITE_CONTENT = {
     },
     {
       shape: "small", scale: 0.7,
-      image: "",   // e.g. "assets/img/1-5-liter.webp"
+      image: "assets/img/1-5-liter.jpg",   // empty ( "" ) shows the drawing instead
       size: { en: "1.5 Liter", ur: "1.5 لیٹر" },
       desc: {
         en: "Perfect for the dining table, the car and family outings.",
@@ -432,7 +560,7 @@ window.SITE_CONTENT = {
     },
     {
       shape: "jug", scale: 0.8,
-      image: "",   // e.g. "assets/img/6-liter.webp"
+      image: "assets/img/6-liter.jpg",   // empty ( "" ) shows the drawing instead
       size: { en: "6 Liter", ur: "6 لیٹر" },
       desc: {
         en: "Easy-carry bottle for small families and short trips.",
@@ -441,7 +569,7 @@ window.SITE_CONTENT = {
     },
     {
       shape: "jug", scale: 0.9,
-      image: "",   // e.g. "assets/img/12-liter.webp"
+      image: "assets/img/12-liter.jpg",   // empty ( "" ) shows the drawing instead
       size: { en: "12 Liter", ur: "12 لیٹر" },
       desc: {
         en: "A good fit for small offices, shops and kitchens.",
@@ -450,7 +578,7 @@ window.SITE_CONTENT = {
     },
     {
       shape: "can", scale: 1, featured: true,
-      image: "",   // e.g. "assets/img/19-liter.webp"
+      image: "assets/img/19-liter.jpg",   // empty ( "" ) shows the drawing instead
       size: { en: "19 Liter", ur: "19 لیٹر" },
       desc: {
         en: "Our main dispenser bottle for homes and offices, delivered regularly to your door.",
@@ -660,7 +788,7 @@ window.SITE_CONTENT = {
     { h: { en: "Sharing", ur: "معلومات کا اشتراک" },
       p: { en: "We do not sell your information. Order details may be shared with our delivery staff, and contact messages are processed by our email provider so we can respond.", ur: "ہم آپ کی معلومات فروخت نہیں کرتے۔ آرڈر کی تفصیلات ہمارے ڈیلیوری عملے کے ساتھ اور رابطے کے پیغامات ہمارے ای میل فراہم کنندہ کے ساتھ جواب دینے کے لیے شیئر کیے جا سکتے ہیں۔" } },
     { h: { en: "Contact form and WhatsApp", ur: "رابطہ فارم اور واٹس ایپ" },
-      p: { en: "Messages submitted through this website's contact form are sent to our business email using our email provider. The website does not store the submitted message. WhatsApp links open WhatsApp, which has its own privacy policy.", ur: "اس ویب سائٹ کے رابطہ فارم سے بھیجے گئے پیغامات ہمارے ای میل فراہم کنندہ کے ذریعے کاروباری ای میل پر بھیجے جاتے ہیں۔ ویب سائٹ بھیجے گئے پیغام کو محفوظ نہیں کرتی۔ واٹس ایپ کے لنکس واٹس ایپ کھولتے ہیں، جس کی اپنی رازداری کی پالیسی ہے۔" } },
+      p: { en: "Messages, delivery bookings and distributor applications submitted through this website's forms are passed by our form service, Web3Forms (web3forms.com), to our business email. The website itself does not store what you submit. WhatsApp links open WhatsApp, which has its own privacy policy.", ur: "اس ویب سائٹ کے فارمز سے بھیجے گئے پیغامات، ڈیلیوری کی بکنگ اور ڈسٹری بیوٹر کی درخواستیں ہماری فارم سروس Web3Forms (web3forms.com) کے ذریعے ہمارے کاروباری ای میل پر پہنچتی ہیں۔ ویب سائٹ خود آپ کی بھیجی ہوئی معلومات محفوظ نہیں کرتی۔ واٹس ایپ کے لنکس واٹس ایپ کھولتے ہیں، جس کی اپنی رازداری کی پالیسی ہے۔" } },
     { h: { en: "This website", ur: "یہ ویب سائٹ" },
       p: { en: "This website does not use advertising or tracking cookies. It remembers your language choice on your own device, and loads its fonts from Google Fonts.", ur: "یہ ویب سائٹ اشتہاری یا ٹریکنگ کوکیز استعمال نہیں کرتی۔ یہ صرف آپ کی منتخب کردہ زبان آپ کے اپنے فون یا کمپیوٹر میں یاد رکھتی ہے، اور اپنے فونٹس گوگل فونٹس سے لیتی ہے۔" } },
     /* PHOTO CREDITS: required by the licence of the stock photos marked CC BY in assets/img/CREDITS.txt.
@@ -670,6 +798,73 @@ window.SITE_CONTENT = {
            ur: "اس ویب سائٹ کی اسٹاک تصاویر وکی میڈیا کامنز سے لائسنس CC BY 2.0 (creativecommons.org/licenses/by/2.0) کے تحت لی گئی ہیں اور ضرورت کے مطابق تراشی گئی ہیں: ”Hands pour water from a bottle into a glass“ از Nenad Stojković؛ ”Person pours water from a bottle into a glass in a kitchen“، ”Person fills a glass with water from a bottle at home“، ”Woman drinks water from a glass in a modern kitchen“ اور ”Woman holding a glass of water while sitting on a mat in a home setting“ از Shixart1985؛ ”Blue Yellow Water Drop“ از Joe Dyer۔ باقی تصاویر پبلک ڈومین میں ہیں۔" } },
     { h: { en: "Your choices", ur: "آپ کا اختیار" },
       p: { en: "If you would like us to correct or delete your details, message us on WhatsApp or use the details on our Contact page.", ur: "اگر آپ اپنی معلومات درست یا حذف کروانا چاہیں تو ہمیں واٹس ایپ پر پیغام بھیجیں یا رابطہ کے صفحے پر دی گئی تفصیلات استعمال کریں۔" } }
+  ],
+
+  /* LEGAL PAGES: Terms, Refund & Cancellation, Security, Disclaimer.
+     These are templates, not legal advice. Every promise below (refunds,
+     replacements, cancellations, how payment works) must match how you
+     really run the business. Edit them, and ask a lawyer to review them
+     before going live.  PLACEHOLDER */
+  terms: [
+    { h: { en: "About these terms", ur: "ان شرائط کے بارے میں" },
+      p: { en: "These terms apply when you use this website or order from Al-Shaoor Water Supply. By using the website or placing an order, you agree to them. If you do not agree, please do not use the website.", ur: "یہ شرائط اس وقت لاگو ہوتی ہیں جب آپ یہ ویب سائٹ استعمال کرتے ہیں یا الشعور واٹر سپلائی سے آرڈر کرتے ہیں۔ ویب سائٹ استعمال کرنے یا آرڈر دینے کا مطلب ہے کہ آپ ان شرائط سے متفق ہیں۔ اگر آپ متفق نہیں تو براہِ کرم یہ ویب سائٹ استعمال نہ کریں۔" } },
+    { h: { en: "Orders and bookings", ur: "آرڈر اور بکنگ" },
+      p: { en: "An order or booking sent through WhatsApp, by phone or through a form on this website is a request. It is accepted only when we confirm it with you by phone or WhatsApp. We may decline or cancel a request, for example if your address is outside our delivery areas or the bottles you asked for are not available.", ur: "واٹس ایپ، فون یا اس ویب سائٹ کے کسی فارم کے ذریعے بھیجا گیا آرڈر یا بکنگ ایک درخواست ہے۔ یہ اسی وقت قبول سمجھی جائے گی جب ہم فون یا واٹس ایپ پر آپ سے اس کی تصدیق کر دیں۔ ہم کسی درخواست کو مسترد یا منسوخ کر سکتے ہیں، مثلاً اگر آپ کا پتہ ہمارے ڈیلیوری کے علاقوں سے باہر ہو یا مطلوبہ بوتلیں دستیاب نہ ہوں۔" } },
+    { h: { en: "Prices and payment", ur: "قیمتیں اور ادائیگی" },
+      p: { en: "Prices are not listed on this website. We tell you the price when we confirm your order, before delivery. This website does not take online payments; you pay in the way agreed when your order is confirmed.", ur: "اس ویب سائٹ پر قیمتیں درج نہیں ہیں۔ ہم آرڈر کی تصدیق کے وقت، ڈیلیوری سے پہلے، آپ کو قیمت بتا دیتے ہیں۔ یہ ویب سائٹ آن لائن ادائیگی نہیں لیتی؛ ادائیگی اسی طریقے سے ہوتی ہے جو آرڈر کی تصدیق کے وقت طے پائے۔" } },
+    { h: { en: "Delivery", ur: "ڈیلیوری" },
+      p: { en: "Delivery is free in the areas listed on our Delivery page. Delivery times are estimates: traffic, weather and other events outside our control can cause delays. Please make sure someone is available at the address to receive the order.", ur: "ڈیلیوری کے صفحے پر درج علاقوں میں ڈیلیوری مفت ہے۔ ڈیلیوری کے اوقات اندازاً بتائے جاتے ہیں: ٹریفک، موسم اور ہمارے اختیار سے باہر دیگر حالات کی وجہ سے تاخیر ہو سکتی ہے۔ براہِ کرم یقینی بنائیں کہ آرڈر وصول کرنے کے لیے پتے پر کوئی موجود ہو۔" } },
+    { h: { en: "Distributor applications", ur: "ڈسٹری بیوٹر کی درخواستیں" },
+      p: { en: "Sending the distributor form is an application only. It does not make you a distributor, agent or partner of Al-Shaoor Water Supply. Any distributorship starts only after a separate written agreement with us.", ur: "ڈسٹری بیوٹر کا فارم بھیجنا صرف ایک درخواست ہے۔ اس سے آپ الشعور واٹر سپلائی کے ڈسٹری بیوٹر، ایجنٹ یا شراکت دار نہیں بن جاتے۔ ڈسٹری بیوشن صرف ہمارے ساتھ ایک الگ تحریری معاہدے کے بعد شروع ہوتی ہے۔" } },
+    { h: { en: "Website content", ur: "ویب سائٹ کا مواد" },
+      p: { en: "The text, design and brand name on this website belong to Al-Shaoor Water Supply or are used with permission. Please do not copy them for commercial use without our written consent.", ur: "اس ویب سائٹ کا متن، ڈیزائن اور برانڈ کا نام الشعور واٹر سپلائی کی ملکیت ہے یا اجازت کے ساتھ استعمال ہوا ہے۔ براہِ کرم ہماری تحریری اجازت کے بغیر انہیں تجارتی مقصد کے لیے نقل نہ کریں۔" } },
+    { h: { en: "Our responsibility", ur: "ہماری ذمہ داری" },
+      p: { en: "We take care to keep this website accurate and available, but it is provided as it is. As far as the law allows, we are not responsible for indirect losses that come from using the website or from it being unavailable.", ur: "ہم اس ویب سائٹ کو درست اور دستیاب رکھنے کی پوری کوشش کرتے ہیں، تاہم یہ جیسی ہے ویسی ہی فراہم کی جاتی ہے۔ قانون جس حد تک اجازت دیتا ہے، ویب سائٹ کے استعمال یا اس کے دستیاب نہ ہونے سے ہونے والے بالواسطہ نقصان کے ہم ذمہ دار نہیں۔" } },
+    { h: { en: "Changes and governing law", ur: "تبدیلیاں اور قابلِ اطلاق قانون" },
+      p: { en: "We may update these terms from time to time; the version on this page is the one that applies. These terms are governed by the laws of Pakistan. For any question about them, message us on WhatsApp or use our Contact page.", ur: "ہم وقتاً فوقتاً ان شرائط میں تبدیلی کر سکتے ہیں؛ اس صفحے پر موجود متن ہی لاگو ہوگا۔ ان شرائط پر پاکستان کے قوانین لاگو ہوتے ہیں۔ کسی بھی سوال کے لیے ہمیں واٹس ایپ پر پیغام بھیجیں یا رابطہ کا صفحہ استعمال کریں۔" } }
+  ],
+
+  refund: [
+    { h: { en: "Cancelling or changing an order", ur: "آرڈر منسوخ یا تبدیل کرنا" },
+      p: { en: "You can cancel or change an order or booking free of charge at any time before it leaves for delivery. Message us on WhatsApp or call us as early as you can.", ur: "آپ اپنا آرڈر یا بکنگ ڈیلیوری کے لیے روانہ ہونے سے پہلے کسی بھی وقت بلا معاوضہ منسوخ یا تبدیل کر سکتے ہیں۔ جتنی جلدی ہو سکے ہمیں واٹس ایپ پر پیغام بھیجیں یا کال کریں۔" } },
+    { h: { en: "Damaged or wrong bottles", ur: "خراب یا غلط بوتلیں" },
+      p: { en: "If a bottle arrives damaged, leaking or with a broken seal, or is not the size you ordered, tell the delivery person or contact us as soon as possible, preferably the same day. We will replace it free of charge or refund what you paid for it.", ur: "اگر کوئی بوتل ٹوٹی ہوئی، رِستی ہوئی یا کھلی سیل کے ساتھ پہنچے، یا آپ کے آرڈر کردہ سائز کی نہ ہو، تو ڈیلیوری والے کو بتائیں یا جلد از جلد، ترجیحاً اسی دن، ہم سے رابطہ کریں۔ ہم اسے مفت تبدیل کر دیں گے یا اس کی ادا کردہ رقم واپس کر دیں گے۔" } },
+    { h: { en: "Quality concerns", ur: "معیار سے متعلق شکایت" },
+      p: { en: "If you are not happy with the taste or quality of the water, stop using that bottle, keep it and contact us. We will look into it and, where we confirm a problem, replace the bottle or refund it.", ur: "اگر آپ پانی کے ذائقے یا معیار سے مطمئن نہیں تو وہ بوتل استعمال کرنا بند کر دیں، اسے سنبھال کر رکھیں اور ہم سے رابطہ کریں۔ ہم جانچ کریں گے اور مسئلے کی تصدیق ہونے پر بوتل تبدیل کر دیں گے یا رقم واپس کر دیں گے۔" } },
+    { h: { en: "What we cannot refund", ur: "کن صورتوں میں رقم واپس نہیں ہو سکتی" },
+      p: { en: "We cannot refund bottles that have been opened and mostly used, or that were damaged after delivery, for example through storage in direct sunlight or near chemicals.", ur: "جو بوتلیں کھول کر زیادہ تر استعمال ہو چکی ہوں، یا ڈیلیوری کے بعد خراب ہوئی ہوں، مثلاً دھوپ میں یا کیمیکلز کے قریب رکھنے سے، ان کی رقم واپس نہیں کی جا سکتی۔" } },
+    { h: { en: "How refunds are paid", ur: "رقم کیسے واپس ہوتی ہے" },
+      p: { en: "Approved refunds are returned in the same way you paid, or in another way we agree with you, as quickly as we can.", ur: "منظور شدہ رقم اسی طریقے سے واپس کی جاتی ہے جس سے آپ نے ادائیگی کی تھی، یا کسی اور طریقے سے جو آپ کے ساتھ طے پائے، اور جتنی جلدی ممکن ہو۔" } },
+    { h: { en: "Regular deliveries", ur: "باقاعدہ ڈیلیوری" },
+      p: { en: "You can pause or stop a regular delivery at any time. Just tell us before your next delivery is due.", ur: "آپ باقاعدہ ڈیلیوری کسی بھی وقت روک یا بند کروا سکتے ہیں۔ بس اگلی ڈیلیوری سے پہلے ہمیں بتا دیں۔" } }
+  ],
+
+  security: [
+    { h: { en: "Secure connection", ur: "محفوظ کنکشن" },
+      p: { en: "This website is served over a secure (HTTPS) connection, which encrypts information travelling between your device and the website.", ur: "یہ ویب سائٹ محفوظ (HTTPS) کنکشن پر چلتی ہے، جو آپ کے فون یا کمپیوٹر اور ویب سائٹ کے درمیان آنے جانے والی معلومات کو خفیہ رکھتا ہے۔" } },
+    { h: { en: "No payments, no accounts", ur: "نہ ادائیگی، نہ اکاؤنٹ" },
+      p: { en: "This website does not take payments and has no customer accounts. We never ask for card details or passwords here, so none are stored on the website.", ur: "یہ ویب سائٹ نہ ادائیگی لیتی ہے اور نہ اس پر صارفین کے اکاؤنٹ ہیں۔ ہم یہاں کبھی کارڈ کی تفصیل یا پاس ورڈ نہیں مانگتے، اس لیے ایسی کوئی معلومات ویب سائٹ پر محفوظ نہیں ہوتی۔" } },
+    { h: { en: "The forms on this website", ur: "اس ویب سائٹ کے فارم" },
+      p: { en: "What you type into the contact, booking and distributor forms is sent over an encrypted connection to our form service, Web3Forms, which forwards it to our business inbox. The website itself keeps no copy. Only the staff who need your details to answer you or deliver your order see them.", ur: "رابطہ، بکنگ اور ڈسٹری بیوٹر کے فارم میں آپ جو کچھ لکھتے ہیں وہ خفیہ کنکشن کے ذریعے ہماری فارم سروس Web3Forms کو جاتا ہے، جو اسے ہمارے کاروباری ای میل پر پہنچا دیتی ہے۔ ویب سائٹ خود اس کی کوئی نقل نہیں رکھتی۔ آپ کی معلومات صرف وہی عملہ دیکھتا ہے جسے جواب دینے یا آرڈر پہنچانے کے لیے ان کی ضرورت ہو۔" } },
+    { h: { en: "What is stored on your device", ur: "آپ کے فون یا کمپیوٹر میں کیا محفوظ ہوتا ہے" },
+      p: { en: "Your browser remembers your language choice and, until you close the tab, the bottles you have added to your order. The website uses no advertising or tracking cookies.", ur: "آپ کا براؤزر آپ کی منتخب کردہ زبان یاد رکھتا ہے، اور ٹیب بند کرنے تک وہ بوتلیں بھی جو آپ نے آرڈر میں شامل کی ہیں۔ یہ ویب سائٹ اشتہاری یا ٹریکنگ کوکیز استعمال نہیں کرتی۔" } },
+    { h: { en: "Protect yourself from fraud", ur: "دھوکے سے بچیں" },
+      p: { en: "We will never ask for your bank PIN, card number or any password by phone, WhatsApp or email. If you are unsure whether a message is really from us, contact us on the number shown on our Contact page.", ur: "ہم فون، واٹس ایپ یا ای میل پر کبھی آپ کا بینک پِن، کارڈ نمبر یا کوئی پاس ورڈ نہیں مانگتے۔ اگر آپ کو شک ہو کہ کوئی پیغام واقعی ہماری طرف سے ہے یا نہیں، تو رابطہ کے صفحے پر دیے گئے نمبر پر ہم سے رابطہ کریں۔" } },
+    { h: { en: "Report a problem", ur: "مسئلے کی اطلاع دیں" },
+      p: { en: "If you notice a security problem on this website, or receive a suspicious message that uses our name, please tell us on WhatsApp or through our Contact page.", ur: "اگر آپ کو اس ویب سائٹ پر سیکیورٹی کا کوئی مسئلہ نظر آئے، یا ہمارے نام سے کوئی مشکوک پیغام ملے، تو براہِ کرم ہمیں واٹس ایپ پر یا رابطہ کے صفحے کے ذریعے بتائیں۔" } }
+  ],
+
+  disclaimer: [
+    { h: { en: "General information", ur: "عمومی معلومات" },
+      p: { en: "The information on this website is provided for general information about Al-Shaoor Water Supply and its products. We try to keep it correct and up to date, but details may change without notice.", ur: "اس ویب سائٹ پر دی گئی معلومات الشعور واٹر سپلائی اور اس کی مصنوعات کے بارے میں عمومی آگاہی کے لیے ہیں۔ ہم انہیں درست اور تازہ رکھنے کی کوشش کرتے ہیں، تاہم تفصیلات بغیر اطلاع کے تبدیل ہو سکتی ہیں۔" } },
+    { h: { en: "Not medical advice", ur: "یہ طبی مشورہ نہیں" },
+      p: { en: "Anything this website says about drinking water, hydration or health is general information, not medical advice. Please ask a doctor about your own health needs.", ur: "اس ویب سائٹ پر پینے کے پانی یا صحت کے بارے میں جو کچھ کہا گیا ہے وہ عمومی معلومات ہیں، طبی مشورہ نہیں۔ اپنی صحت سے متعلق ضروریات کے لیے براہِ کرم ڈاکٹر سے رجوع کریں۔" } },
+    { h: { en: "Photos and drawings", ur: "تصاویر اور خاکے" },
+      p: { en: "Photos and bottle drawings on this website are for illustration, and some are stock photos. The bottles you receive may look different.", ur: "اس ویب سائٹ کی تصاویر اور بوتلوں کے خاکے صرف وضاحت کے لیے ہیں، اور ان میں کچھ اسٹاک تصاویر ہیں۔ آپ کو ملنے والی بوتلیں دیکھنے میں مختلف ہو سکتی ہیں۔" } },
+    { h: { en: "Availability", ur: "دستیابی" },
+      p: { en: "Delivery areas, bottle sizes and time slots depend on availability and are confirmed only when we accept your order.", ur: "ڈیلیوری کے علاقے، بوتلوں کے سائز اور اوقات دستیابی پر منحصر ہیں، اور ان کی تصدیق آرڈر قبول کرتے وقت ہی ہوتی ہے۔" } },
+    { h: { en: "Links to other services", ur: "دیگر سروسز کے لنکس" },
+      p: { en: "This website links to services run by others, such as WhatsApp and Google Maps. We are not responsible for their content or for how they handle your information.", ur: "اس ویب سائٹ پر واٹس ایپ اور گوگل میپس جیسی دوسروں کی سروسز کے لنکس ہیں۔ ان کے مواد یا آپ کی معلومات کے ساتھ ان کے برتاؤ کے ہم ذمہ دار نہیں۔" } }
   ],
 
   /* ------------------------------------------------------------------
