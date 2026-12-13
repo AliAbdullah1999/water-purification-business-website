@@ -125,7 +125,7 @@ img { max-width: 100%; }
 .btn:hover { transform: translateY(-2px); }
 .btn:active { transform: translateY(0); }
 .btn:disabled { opacity: .6; cursor: progress; transform: none; }
-.btn-wa { background: var(--grad-green); color: var(--white); box-shadow: 0 10px 26px rgba(10, 95, 70, .28); }
+.btn-wa { background: var(--grad-green); color: #fff; box-shadow: 0 10px 26px rgba(10, 95, 70, .28); }
 .btn-wa:hover { box-shadow: 0 16px 36px rgba(10, 95, 70, .38); }
 .btn-primary { background: var(--navy); color: var(--ivory); }
 .btn-primary:hover { background: #0E3346; }
@@ -174,6 +174,21 @@ img { max-width: 100%; }
 .lang-toggle button.ur-text { font-family: var(--font-ur); font-size: .9rem; letter-spacing: 0; line-height: 1.8; }
 .lang-toggle button[aria-pressed="true"] { background: var(--navy); color: var(--ivory); }
 
+/* light / dark switch */
+.theme-toggle {
+  display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0;
+  border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--navy); cursor: pointer;
+  transition: background-color .3s, color .3s, border-color .3s;
+}
+.theme-toggle:hover { background: var(--navy); border-color: var(--navy); color: var(--ivory); }
+.theme-toggle .icon { width: 1.1rem; height: 1.1rem; }
+.theme-toggle .when-dark, [data-theme="dark"] .theme-toggle .when-light { display: none; }
+[data-theme="dark"] .theme-toggle .when-dark { display: block; }
+.header-actions .theme-toggle { display: none; }   /* no room on phones: the footer has one too */
+@media (min-width: 480px) { .header-actions .theme-toggle { display: inline-grid; } }
+.footer-bottom .theme-toggle { width: 38px; height: 38px; border-color: var(--line-light); color: var(--on-dark-muted); }
+.footer-bottom .theme-toggle:hover { background: var(--on-dark); border-color: var(--on-dark); color: var(--deep); }
+
 .header-cta { display: none; padding: .8rem 1.3rem; font-size: .72rem; box-shadow: none; }
 
 .menu-toggle {
@@ -209,13 +224,15 @@ img { max-width: 100%; }
 .on-dark .site-header:not(.scrolled) .menu-toggle,
 .on-dark .site-header:not(.scrolled) .lang-toggle { border-color: var(--line-light); }
 .on-dark .site-header:not(.scrolled) .menu-toggle span { background: var(--on-dark); }
+.on-dark .site-header:not(.scrolled) .theme-toggle { border-color: var(--line-light); color: var(--on-dark); }
+.on-dark .site-header:not(.scrolled) .theme-toggle:hover { background: var(--on-dark); border-color: var(--on-dark); color: var(--deep); }
 .on-dark .site-header:not(.scrolled) .lang-toggle button { color: var(--on-dark-muted); }
 .on-dark .site-header:not(.scrolled) .lang-toggle button[aria-pressed="true"] { background: var(--ivory); color: var(--navy); }
 
 @media (min-width: 1280px) {
   .menu-toggle { display: none; }
   .header-cta { display: inline-flex; }
-  .site-nav { display: flex; position: static; flex-direction: row; gap: 2rem; padding: 0; border: 0; box-shadow: none; background: none; animation: none; }
+  .site-nav { display: flex; position: static; flex-direction: row; gap: 1.45rem; padding: 0; border: 0; box-shadow: none; background: none; animation: none; }
   .site-nav a, [dir="rtl"] .site-nav a {
     position: relative; padding: .5rem 0; border: 0;
     font-family: var(--font-en); font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; line-height: 1.4;
@@ -617,6 +634,9 @@ main { counter-reset: sec; }
 .field textarea { resize: vertical; }
 .field input:focus, .field textarea:focus, .field select:focus { outline: 0; border-color: var(--navy); box-shadow: 0 1px 0 var(--navy); }
 [dir="rtl"] .field input[dir="ltr"] { text-align: end; }
+.check { display: flex; align-items: center; gap: .7rem; margin-bottom: 1.6rem; font-size: .95rem; color: var(--text); cursor: pointer; }
+.check input { flex: none; width: 1.15rem; height: 1.15rem; accent-color: var(--accent-deep); }
+.form-after { margin-top: 1.2rem; animation: drop .6s var(--ease); }
 .form-note { margin: 1.1rem 0 0; text-align: center; color: var(--muted); font-size: .88rem; }
 .form-note[data-error] { color: #A12A1B; font-weight: 600; }
 
@@ -672,17 +692,17 @@ main > :last-child:not([hidden]), main > :nth-last-child(2):has(+ [hidden]) { pa
   .footer-grid { grid-template-columns: 1.5fr .8fr 1fr .8fr 1.5fr; }
   .footer-brand, .footer-contact { grid-column: auto; }
 }
-.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; padding-top: 1.6rem; border-top: 1px solid var(--line-light); font-size: .8rem; letter-spacing: .04em; }
+.footer-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding-top: 1.6rem; border-top: 1px solid var(--line-light); font-size: .8rem; letter-spacing: .04em; }
 .footer-bottom p { margin: 0; }
 .footer-legal { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin: 0; padding: 0; list-style: none; }
 /* buttons inside the footer keep their own text colours */
 .site-footer .btn-white, .site-footer .btn-white:hover { color: var(--navy); }
-.site-footer .btn-wa, .site-footer .btn-wa:hover { color: var(--white); }
+.site-footer .btn-wa, .site-footer .btn-wa:hover { color: #fff; }
 
 /* Floating WhatsApp button (tablets; desktop has the same button in the header) */
 .wa-float {
   position: fixed; z-index: 60; bottom: 24px; inset-inline-end: 24px; display: none;
-  align-items: center; gap: .6rem; background: var(--grad-green); color: var(--white); text-decoration: none;
+  align-items: center; gap: .6rem; background: var(--grad-green); color: #fff; text-decoration: none;
   font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
   padding: .95rem 1.4rem; border-radius: 999px; box-shadow: 0 14px 34px rgba(10, 95, 70, .4);
   transition: transform .5s var(--ease);
@@ -701,7 +721,7 @@ main > :last-child:not([hidden]), main > :nth-last-child(2):has(+ [hidden]) { pa
 [dir="rtl"] .mobile-bar a { font-size: 1rem; letter-spacing: 0; }
 .mobile-bar .icon { width: 1.6em; height: 1.6em; }
 .mb-call { color: var(--navy); border: 1px solid var(--navy); }
-.mb-wa { background: var(--grad-green); color: var(--white); }
+.mb-wa { background: var(--grad-green); color: #fff; }
 @media (min-width: 720px) {
   .mobile-bar { display: none; }
   .wa-float { display: inline-flex; }
@@ -1057,3 +1077,49 @@ main { overflow-x: clip; }
 /* the order count swells when a bottle is added */
 .order-count.bump { animation: bump .7s var(--ease); }
 @keyframes bump { 30% { transform: scale(1.3); } }
+
+
+/* ---------- 15. Dark mode ----------
+   Switched on by <html data-theme="dark"> (set in assets/js/theme.js).
+   The same variables as the top of this file, with light and dark swapped:
+   "ivory" becomes the dark page background and "navy" the light text.
+   The banners, featured product and footer are dark in both modes. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --navy: #EEF3F6;
+  --ivory: #0A1A25;
+  --sand: #0E2230;
+  --white: #122B3B;
+  --accent-deep: #6CC0F2;
+  --text: #B7C4CC;
+  --muted: #8C9DA7;
+  --line: rgba(243, 238, 228, .14);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 18px rgba(0, 0, 0, .25);
+  --shadow: 0 2px 6px rgba(0, 0, 0, .3), 0 22px 48px rgba(0, 0, 0, .4);
+  --shadow-lg: 0 4px 10px rgba(0, 0, 0, .3), 0 40px 80px rgba(0, 0, 0, .5);
+}
+[data-theme="dark"] .site-header.scrolled .header-inner, [data-theme="dark"] .mobile-bar { background: rgba(10, 26, 37, .88); }
+[data-theme="dark"] .field input, [data-theme="dark"] .field textarea, [data-theme="dark"] .field select { border-bottom-color: rgba(243, 238, 228, .35); }
+[data-theme="dark"] .form-note[data-error] { color: #FF9485; }
+[data-theme="dark"] .btn-primary:hover { background: var(--accent); }
+/* light buttons and chips that sit on the always-dark banners and footer keep their light look */
+[data-theme="dark"] .btn-white, [data-theme="dark"] .site-footer .btn-white, [data-theme="dark"] .btn-glass:hover,
+[data-theme="dark"] .on-dark .site-header:not(.scrolled) .lang-toggle button[aria-pressed="true"],
+[data-theme="dark"] .product.featured .btn-add:hover, [data-theme="dark"] .order-clear:hover { background: var(--on-dark); border-color: var(--on-dark); color: var(--deep); }
+[data-theme="dark"] .site-footer .btn-white:hover { background: #fff; color: var(--deep); }
+[data-theme="dark"] .why-item:hover .why-icon { color: var(--deep); }
+
+/* ---------- 16. Page transitions ----------
+   In browsers that support it, moving between pages cross-fades instead of
+   flashing; the header stays in place. Other browsers simply load the page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-old(root) { animation: vt-out .22s ease both; }
+  ::view-transition-new(root) { animation: vt-in .45s cubic-bezier(.16, 1, .3, 1) both; }
+}
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
+
+/* the banner's wave edge matches the dark page background */
+[data-theme="dark"] .waves span { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80' preserveAspectRatio='none'%3E%3Cpath fill='%230A1A25' d='M0 40C150 80 350 0 600 40S1050 0 1200 40V80H0z'/%3E%3C/svg%3E"); }

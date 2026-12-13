@@ -44,6 +44,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
 
+  <script src="assets/js/theme.js"></script>
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body data-page="booking">
@@ -110,8 +111,13 @@
             <label for="f-website">Leave this field empty</label>
             <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
+          <label class="check"><input type="checkbox" name="remember" checked><span data-i18n="booking.remember">Remember my details on this device</span></label>
           <button class="btn btn-primary btn-lg btn-block" type="submit"><span data-i18n="booking.submit">Book delivery</span></button>
           <p class="form-note" aria-live="polite" data-i18n="booking.note">We will confirm your booking and the price before delivery.</p>
+          <!-- Shown after a booking is sent: the same details, ready to send on WhatsApp -->
+          <div class="form-after" hidden>
+            <a class="btn btn-wa btn-lg btn-block" target="_blank" rel="noopener" href="contact.html"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span data-i18n="booking.waToo">Send on WhatsApp too</span></a>
+          </div>
         </form>
       </div>
     </section>

@@ -13,7 +13,8 @@
      3. Builds WhatsApp order links, and the order bar that collects bottles
         into one WhatsApp message
      4. Fills each page's lists (products, FAQ, reviews...) from content.js
-     5. Delivery-area checker, forms (contact, booking, distributor), mobile menu
+     5. Delivery-area checker, forms (contact, booking, distributor), mobile menu,
+        light / dark switch
      6. Adds structured data for search engines
      7. Motion: scroll animations and the banner's moving layers
    ===================================================================== */
@@ -108,6 +109,9 @@
     '<symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21c4.500-4.800 7-8.300 7-11.500a7 7 0 0 0-14 0C5 12.700 7.500 16.200 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></symbol>' +
     '<symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l1.500 4.500-2.200 1.400a11 11 0 0 0 5.800 5.800l1.400-2.200L20 15v4a1.500 1.500 0 0 1-1.600 1.500C10.500 20 4 13.500 3.500 5.600A1.500 1.500 0 0 1 5 4z"/></symbol>' +
     '<symbol id="i-clock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.500V12l3 2"/></symbol>' +
+    // light / dark switch
+    '<symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></g></symbol>' +
+    '<symbol id="i-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.300A8.300 8.300 0 0 1 9.700 4a8.300 8.300 0 1 0 10.300 10.300z"/></g></symbol>' +
     // social media
     '<symbol id="i-facebook" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 3.5h-2.3A3.7 3.7 0 0 0 9.5 7.2V10H7v3.5h2.5v7h3.5v-7h2.6l.6-3.500H13V7.600c0-.6.400-1.100 1.100-1.100h1.400z"/></g></symbol>' +
     '<symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.200" cy="6.800" r="1.100" fill="currentColor"/></symbol>' +
@@ -125,6 +129,11 @@
       '<span class="logo-text" dir="ltr"><strong>Al-Shaoor</strong><span>Water Supply</span></span></a>';
   }
 
+  // Light / dark switch: a moon while the page is light, a sun while it is dark.
+  var THEME_BUTTON = '<button class="theme-toggle" type="button" data-i18n-attr="aria-label:a11y.theme;title:a11y.theme">' +
+    '<svg class="icon when-light" aria-hidden="true"><use href="#i-moon"></use></svg>' +
+    '<svg class="icon when-dark" aria-hidden="true"><use href="#i-sun"></use></svg></button>';
+
   function pageLinks(onlyNav) {
     return PAGES.filter(function (p) { return !onlyNav || p.nav; }).map(function (p) {
       return '<a href="' + p.file + '"' + (p.id === PAGE ? ' aria-current="page"' : "") +
@@ -139,6 +148,7 @@
         logo() +
         '<nav id="site-nav" class="site-nav" aria-label="Main">' + pageLinks(true).join("") + "</nav>" +
         '<div class="header-actions">' +
+          THEME_BUTTON +
           '<div class="lang-toggle" role="group" data-i18n-attr="aria-label:a11y.lang">' +
             '<button type="button" data-lang="en" lang="en">EN</button>' +
             '<button type="button" data-lang="ur" lang="ur" class="ur-text">اردو</button>' +
@@ -200,6 +210,7 @@
           '<p>&copy; ' + new Date().getFullYear() + ' <span dir="ltr">Al-Shaoor Water Supply</span>. <span data-i18n="footer.rights"></span></p>' +
           // legal pages: listed along the bottom bar
           '<ul class="footer-legal">' + ["privacy", "terms", "refund", "security", "disclaimer"].map(linkFor).join("") + "</ul>" +
+          THEME_BUTTON +   // phones are too narrow for the header's switch, so the footer always has one
         "</div>" +
       "</footer>" +
       // Floating WhatsApp button: always visible, the easiest action on mobile
@@ -558,6 +569,39 @@
     });
   }
 
+  /* ---------- booking form extras ---------- */
+
+  // A readable summary of a filled-in form, one "Label: value" line per field (used for the WhatsApp message).
+  function formSummary(form) {
+    return $$("input, select, textarea", form).filter(function (el) {
+      return el.name && el.name !== "website" && el.type !== "checkbox" && el.value.trim();
+    }).map(function (el) {
+      var label = $('label[for="' + el.id + '"]', form);
+      var value = el.tagName === "SELECT" ? el.options[el.selectedIndex].text : el.value.trim();
+      return (label ? label.textContent : el.name) + ": " + value;
+    }).join("\n");
+  }
+
+  // "Remember my details": name, phone, email, area and address are kept on the visitor's own device only.
+  var REMEMBERED = ["name", "phone", "email", "area", "address"];
+  function saveDetails(form) {
+    try {
+      if (!form.elements.remember.checked) { localStorage.removeItem("booking-details"); return; }
+      var data = {};
+      REMEMBERED.forEach(function (n) { data[n] = form.elements[n].value; });
+      localStorage.setItem("booking-details", JSON.stringify(data));
+    } catch (e) { /* private mode: ignore */ }
+  }
+  function restoreDetails() {
+    $$("form[data-form]").forEach(function (form) {
+      if (!form.elements.remember) return;
+      try {
+        var data = JSON.parse(localStorage.getItem("booking-details")) || {};
+        REMEMBERED.forEach(function (n) { if (typeof data[n] === "string") form.elements[n].value = data[n]; });
+      } catch (e) { /* nothing saved, or unreadable: leave the form empty */ }
+    });
+  }
+
   function showAreaResult() {
     var value = $("#area-select").value;
     var box = $("#area-result");
@@ -798,6 +842,16 @@
       banner.addEventListener("pointerleave", function () { aim(0, 0); });
     }
 
+    // Light / dark switch (theme.js has already applied the saved or device setting)
+    $$(".theme-toggle").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var root = document.documentElement;
+        var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) { /* private mode: ignore */ }
+      });
+    });
+
     // Language buttons
     $$("[data-lang]").forEach(function (btn) {
       btn.addEventListener("click", function () { setLang(btn.getAttribute("data-lang"), true); });
@@ -858,6 +912,9 @@
         new FormData(form).forEach(function (value, key) {
           data[key === "website" ? "botcheck" : key] = String(value).trim();   // "website" is the hidden spam trap
         });
+        var after = $(".form-after", form);            // booking form: WhatsApp follow-up button
+        var summary = after ? formSummary(form) : "";   // read now, before the form is cleared
+        if (after) after.hidden = true;
         submit.disabled = true;
         status.textContent = s("contact.sending");
         status.removeAttribute("data-error");
@@ -871,7 +928,13 @@
           var result = await response.json();
           if (!response.ok || !result.success) throw new Error("Form submission failed");
           status.textContent = s(form.getAttribute("data-success") || "contact.success");
+          if (form.elements.remember) saveDetails(form);
           form.reset();
+          restoreDetails();
+          if (after) {
+            $("a", after).href = waLink(s("wa.bookingHead") + "\n\n" + summary);
+            after.hidden = false;
+          }
         } catch (error) {
           status.textContent = s("contact.error");
           status.setAttribute("data-error", "true");
@@ -889,4 +952,5 @@
   addSchema();
   bindEvents();
   setLang(initialLang(), false);
+  restoreDetails();   // after setLang, which fills the area dropdown
 })();

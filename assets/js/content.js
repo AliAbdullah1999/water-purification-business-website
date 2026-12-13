@@ -246,6 +246,10 @@ window.SITE_CONTENT = {
       "booking.submit": "Book delivery",
       "booking.note": "We will confirm your booking and the price before delivery.",
       "booking.success": "Thanks! We received your booking and will confirm it by phone or WhatsApp.",
+      "booking.remember": "Remember my details on this device",
+      "booking.waToo": "Send on WhatsApp too",
+      "wa.bookingHead": "Hello Al-Shaoor Water Supply! I just sent this booking on your website:",
+      "a11y.theme": "Switch between light and dark mode",
 
       "dist.eyebrow": "Distributors",
       "dist.title": "Become an Al-Shaoor distributor",
@@ -502,6 +506,10 @@ window.SITE_CONTENT = {
       "booking.submit": "ڈیلیوری بک کریں",
       "booking.note": "ہم ڈیلیوری سے پہلے آپ کی بکنگ اور قیمت کی تصدیق کریں گے۔",
       "booking.success": "شکریہ! آپ کی بکنگ ہمیں مل گئی ہے۔ ہم فون یا واٹس ایپ پر اس کی تصدیق کریں گے۔",
+      "booking.remember": "میری تفصیلات اس فون یا کمپیوٹر میں یاد رکھیں",
+      "booking.waToo": "واٹس ایپ پر بھی بھیجیں",
+      "wa.bookingHead": "السلام علیکم الشعور واٹر سپلائی! میں نے ابھی آپ کی ویب سائٹ پر یہ بکنگ بھیجی ہے:",
+      "a11y.theme": "لائٹ اور ڈارک موڈ تبدیل کریں",
 
       "dist.eyebrow": "ڈسٹری بیوٹرز",
       "dist.title": "الشعور کے ڈسٹری بیوٹر بنیں",
@@ -790,7 +798,7 @@ window.SITE_CONTENT = {
     { h: { en: "Contact form and WhatsApp", ur: "رابطہ فارم اور واٹس ایپ" },
       p: { en: "Messages, delivery bookings and distributor applications submitted through this website's forms are passed by our form service, Web3Forms (web3forms.com), to our business email. The website itself does not store what you submit. WhatsApp links open WhatsApp, which has its own privacy policy.", ur: "اس ویب سائٹ کے فارمز سے بھیجے گئے پیغامات، ڈیلیوری کی بکنگ اور ڈسٹری بیوٹر کی درخواستیں ہماری فارم سروس Web3Forms (web3forms.com) کے ذریعے ہمارے کاروباری ای میل پر پہنچتی ہیں۔ ویب سائٹ خود آپ کی بھیجی ہوئی معلومات محفوظ نہیں کرتی۔ واٹس ایپ کے لنکس واٹس ایپ کھولتے ہیں، جس کی اپنی رازداری کی پالیسی ہے۔" } },
     { h: { en: "This website", ur: "یہ ویب سائٹ" },
-      p: { en: "This website does not use advertising or tracking cookies. It remembers your language choice on your own device, and loads its fonts from Google Fonts.", ur: "یہ ویب سائٹ اشتہاری یا ٹریکنگ کوکیز استعمال نہیں کرتی۔ یہ صرف آپ کی منتخب کردہ زبان آپ کے اپنے فون یا کمپیوٹر میں یاد رکھتی ہے، اور اپنے فونٹس گوگل فونٹس سے لیتی ہے۔" } },
+      p: { en: "This website does not use advertising or tracking cookies. It remembers your language and light or dark mode choice on your own device, and, if you ask it to on the booking form, your booking details. It loads its fonts from Google Fonts.", ur: "یہ ویب سائٹ اشتہاری یا ٹریکنگ کوکیز استعمال نہیں کرتی۔ یہ آپ کی منتخب کردہ زبان اور لائٹ یا ڈارک موڈ، اور اگر آپ بکنگ فارم پر کہیں تو آپ کی بکنگ کی تفصیلات، آپ کے اپنے فون یا کمپیوٹر میں یاد رکھتی ہے۔ یہ اپنے فونٹس گوگل فونٹس سے لیتی ہے۔" } },
     /* PHOTO CREDITS: required by the licence of the stock photos marked CC BY in assets/img/CREDITS.txt.
        Shorten it as you replace those photos with your own; delete it once none are left. */
     { h: { en: "Photo credits", ur: "تصاویر کا حوالہ" },
@@ -847,7 +855,7 @@ window.SITE_CONTENT = {
     { h: { en: "The forms on this website", ur: "اس ویب سائٹ کے فارم" },
       p: { en: "What you type into the contact, booking and distributor forms is sent over an encrypted connection to our form service, Web3Forms, which forwards it to our business inbox. The website itself keeps no copy. Only the staff who need your details to answer you or deliver your order see them.", ur: "رابطہ، بکنگ اور ڈسٹری بیوٹر کے فارم میں آپ جو کچھ لکھتے ہیں وہ خفیہ کنکشن کے ذریعے ہماری فارم سروس Web3Forms کو جاتا ہے، جو اسے ہمارے کاروباری ای میل پر پہنچا دیتی ہے۔ ویب سائٹ خود اس کی کوئی نقل نہیں رکھتی۔ آپ کی معلومات صرف وہی عملہ دیکھتا ہے جسے جواب دینے یا آرڈر پہنچانے کے لیے ان کی ضرورت ہو۔" } },
     { h: { en: "What is stored on your device", ur: "آپ کے فون یا کمپیوٹر میں کیا محفوظ ہوتا ہے" },
-      p: { en: "Your browser remembers your language choice and, until you close the tab, the bottles you have added to your order. The website uses no advertising or tracking cookies.", ur: "آپ کا براؤزر آپ کی منتخب کردہ زبان یاد رکھتا ہے، اور ٹیب بند کرنے تک وہ بوتلیں بھی جو آپ نے آرڈر میں شامل کی ہیں۔ یہ ویب سائٹ اشتہاری یا ٹریکنگ کوکیز استعمال نہیں کرتی۔" } },
+      p: { en: "Your browser remembers your language choice, your light or dark mode choice and, until you close the tab, the bottles you have added to your order. If you leave the “Remember my details” box ticked on the booking form, it also keeps your name, phone, email, area and address on your device so the form is filled in next time; untick the box and send a booking to remove them. The website uses no advertising or tracking cookies.", ur: "آپ کا براؤزر آپ کی منتخب کردہ زبان اور لائٹ یا ڈارک موڈ کا انتخاب یاد رکھتا ہے، اور ٹیب بند کرنے تک وہ بوتلیں بھی جو آپ نے آرڈر میں شامل کی ہیں۔ اگر بکنگ فارم پر ”میری تفصیلات یاد رکھیں“ کا خانہ نشان زد رہے تو آپ کا نام، فون، ای میل، علاقہ اور پتہ بھی آپ ہی کے فون یا کمپیوٹر میں محفوظ رہتا ہے تاکہ اگلی بار فارم پہلے سے بھرا ہو؛ انہیں ہٹانے کے لیے خانے کا نشان ہٹا کر بکنگ بھیجیں۔ یہ ویب سائٹ اشتہاری یا ٹریکنگ کوکیز استعمال نہیں کرتی۔" } },
     { h: { en: "Protect yourself from fraud", ur: "دھوکے سے بچیں" },
       p: { en: "We will never ask for your bank PIN, card number or any password by phone, WhatsApp or email. If you are unsure whether a message is really from us, contact us on the number shown on our Contact page.", ur: "ہم فون، واٹس ایپ یا ای میل پر کبھی آپ کا بینک پِن، کارڈ نمبر یا کوئی پاس ورڈ نہیں مانگتے۔ اگر آپ کو شک ہو کہ کوئی پیغام واقعی ہماری طرف سے ہے یا نہیں، تو رابطہ کے صفحے پر دیے گئے نمبر پر ہم سے رابطہ کریں۔" } },
     { h: { en: "Report a problem", ur: "مسئلے کی اطلاع دیں" },
